@@ -1,9 +1,9 @@
 {
   "id": "com.yangmin2000.liquiddynamicisland",
   "name": "Liquid Dynamic Island",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "YangMin2000",
-  "description": "Biến nền Dynamic Island thành kính mờ Liquid Glass siêu mượt, tùy chỉnh kiểu kính, độ mờ và bo góc.",
+  "description": "Liquid Glass thật trên Dynamic Island, xóa cục đen phía sau sóng âm nhảy (waveform) khi nghe nhạc.",
   "section": "Status Bar",
   "prefs": [
     {
@@ -16,20 +16,19 @@
       "key": "glassStyle",
       "title": "Kiểu kính Liquid Glass",
       "kind": "choice",
-      "default": "Ultra Thin Dark",
+      "default": "Liquid Light",
       "options": [
-        "Ultra Thin Dark",
-        "Ultra Thin Light",
-        "Glass Regular",
-        "Chrome Dark"
+        "Liquid Light",
+        "Liquid Ultra Thin",
+        "Liquid Dark"
       ]
     },
     {
       "key": "glassAlpha",
       "title": "Độ đậm kính (%)",
       "kind": "slider",
-      "default": 80,
-      "min": 15,
+      "default": 85,
+      "min": 20,
       "max": 100,
       "step": 5
     },
@@ -37,11 +36,11 @@
       "key": "cornerRadius",
       "title": "Bo góc kính (px)",
       "kind": "slider",
-      "default": 20,
-      "min": 8,
+      "default": 28,
+      "min": 12,
       "max": 48,
       "step": 2
     }
   ],
-  "script": "const UIVisualEffectView = cls(\"UIVisualEffectView\");\nconst UIBlurEffect = cls(\"UIBlurEffect\");\nconst UIColor = cls(\"UIColor\");\n\nlet enabled = true;\nconst GLASS_TAG = 0x4C514449; // \"LQDI\"\n\nfunction getBlurStyle() {\n  const mode = pref(\"glassStyle\") || \"Ultra Thin Dark\";\n  if (mode === \"Ultra Thin Light\") return 1;\n  if (mode === \"Glass Regular\") return 2;\n  if (mode === \"Chrome Dark\") return 3;\n  return 0; // Ultra Thin Dark / default\n}\n\nfunction applyLiquidGlass(v) {\n  if (!v || !v.bounds) return;\n  try {\n    const b = v.bounds();\n    if (!b || b[2] <= 0 || b[3] <= 0) return;\n\n    let glass = v.viewWithTag_ ? v.viewWithTag_(GLASS_TAG) : null;\n\n    if (!enabled) {\n      if (glass) glass.setHidden_(true);\n      return;\n    }\n\n    const alpha = Math.max(0.15, Math.min(1.0, (Number(pref(\"glassAlpha\")) || 80) / 100.0));\n    const subs = v.subviews() || [];\n    for (let i = 0; i < subs.length; i++) {\n      const sub = subs[i];\n      if (sub.tag && sub.tag() === GLASS_TAG) continue;\n      const cn = String(sub.class().description());\n      if (cn.includes(\"Background\") || cn.includes(\"Platter\") || cn.includes(\"Backdrop\") || cn.includes(\"Shadow\")) {\n        if (sub.setAlpha_) sub.setAlpha_(0.0);\n      }\n    }\n\n    if (!glass && UIVisualEffectView && UIBlurEffect) {\n      const eff = UIBlurEffect.effectWithStyle_(getBlurStyle());\n      glass = UIVisualEffectView.alloc().initWithEffect_(eff);\n      glass.setTag_(GLASS_TAG);\n      glass.setUserInteractionEnabled_(false);\n      glass.setClipsToBounds_(true);\n      v.insertSubview_atIndex_(glass, 0);\n    }\n\n    if (glass) {\n      glass.setFrame_(b);\n      glass.setAlpha_(alpha);\n      glass.setHidden_(false);\n      if (glass.layer && glass.layer()) {\n        const l = glass.layer();\n        const r = Number(pref(\"cornerRadius\"));\n        l.setCornerRadius_(Number.isNaN(r) ? Math.min(b[2], b[3]) / 2.0 : r);\n        l.setMasksToBounds_(true);\n      }\n    }\n  } catch (e) {}\n}\n\nhook(\"SBSystemApertureContainerView\", \"layoutSubviews\", (self, orig) => {\n  orig();\n  applyLiquidGlass(self);\n});\n\nfunction refreshAll() {\n  const list = views(\"SBSystemApertureContainerView\") || [];\n  for (let i = 0; i < list.length; i++) {\n    applyLiquidGlass(list[i]);\n  }\n}\n\nonPrefs(refreshAll);\nonSwitch(on => { enabled = on; refreshAll(); });\nevery(2.0, refreshAll);\n"
+  "script": "const UIVisualEffectView = cls(\"UIVisualEffectView\");\nconst UIBlurEffect = cls(\"UIBlurEffect\");\nconst UIColor = cls(\"UIColor\");\n\nlet enabled = true;\nconst GLASS_TAG = 0x4C514449; // \"LQDI\"\n\nfunction getBlurStyle() {\n  const mode = pref(\"glassStyle\") || \"Liquid Light\";\n  if (mode === \"Liquid Light\") return 1;      // UIBlurEffectStyleLight (bright frosted glass)\n  if (mode === \"Liquid Ultra Thin\") return 6; // UIBlurEffectStyleSystemUltraThinMaterial\n  if (mode === \"Liquid Dark\") return 2;       // UIBlurEffectStyleDark\n  return 1;\n}\n\nfunction stripDarkBoxes(view, depth) {\n  if (!view || depth > 5) return;\n  try {\n    const subs = view.subviews() || [];\n    for (let i = 0; i < subs.length; i++) {\n      const sub = subs[i];\n      if (sub.tag && sub.tag() === GLASS_TAG) continue;\n      const cn = String(sub.class().description());\n\n      // Remove black cutout / box behind the Dynamic Island and audio waveform!\n      const isDarkBacking =\n        cn.includes(\"Background\") ||\n        cn.includes(\"Platter\") ||\n        cn.includes(\"Backdrop\") ||\n        cn.includes(\"Shadow\") ||\n        cn.includes(\"Keyline\") ||\n        cn.includes(\"Cutout\") ||\n        cn.includes(\"Fill\") ||\n        cn.includes(\"Dim\");\n\n      if (isDarkBacking) {\n        if (sub.setBackgroundColor_) sub.setBackgroundColor_(UIColor.clearColor());\n        if (sub.setAlpha_) sub.setAlpha_(0.0);\n      }\n\n      // Clear solid black box behind the audio waveform / visualizer while keeping bars visible\n      if (cn.includes(\"Waveform\") || cn.includes(\"Visualizer\") || cn.includes(\"Equalizer\") || cn.includes(\"AudioLevel\") || cn.includes(\"Spectrum\")) {\n        if (sub.setBackgroundColor_) sub.setBackgroundColor_(UIColor.clearColor());\n        if (sub.setOpaque_) sub.setOpaque_(false);\n        const wSubs = sub.subviews() || [];\n        for (let j = 0; j < wSubs.length; j++) {\n          const ws = wSubs[j];\n          if (ws.setBackgroundColor_) ws.setBackgroundColor_(UIColor.clearColor());\n        }\n      }\n\n      stripDarkBoxes(sub, depth + 1);\n    }\n  } catch (e) {}\n}\n\nfunction applyLiquidGlass(v) {\n  if (!v || !v.bounds) return;\n  try {\n    const b = v.bounds();\n    if (!b || b[2] <= 0 || b[3] <= 0) return;\n\n    let glass = v.viewWithTag_ ? v.viewWithTag_(GLASS_TAG) : null;\n\n    if (!enabled) {\n      if (glass) glass.setHidden_(true);\n      return;\n    }\n\n    const alpha = Math.max(0.2, Math.min(1.0, (Number(pref(\"glassAlpha\")) || 85) / 100.0));\n    if (v.setBackgroundColor_) v.setBackgroundColor_(UIColor.clearColor());\n    if (v.setOpaque_) v.setOpaque_(false);\n\n    stripDarkBoxes(v, 0);\n\n    if (!glass && UIVisualEffectView && UIBlurEffect) {\n      const eff = UIBlurEffect.effectWithStyle_(getBlurStyle());\n      glass = UIVisualEffectView.alloc().initWithEffect_(eff);\n      glass.setTag_(GLASS_TAG);\n      glass.setUserInteractionEnabled_(false);\n      glass.setClipsToBounds_(true);\n      v.insertSubview_atIndex_(glass, 0);\n    }\n\n    if (glass) {\n      glass.setFrame_(b);\n      glass.setAlpha_(alpha);\n      glass.setHidden_(false);\n      if (glass.layer && glass.layer()) {\n        const l = glass.layer();\n        const r = Number(pref(\"cornerRadius\"));\n        l.setCornerRadius_(Number.isNaN(r) ? Math.min(b[2], b[3]) / 2.0 : r);\n        l.setMasksToBounds_(true);\n      }\n    }\n  } catch (e) {}\n}\n\nhook(\"SBSystemApertureContainerView\", \"layoutSubviews\", (self, orig) => {\n  orig();\n  applyLiquidGlass(self);\n});\n\nfunction refreshAll() {\n  const list = views(\"SBSystemApertureContainerView\") || [];\n  for (let i = 0; i < list.length; i++) {\n    applyLiquidGlass(list[i]);\n  }\n}\n\nonPrefs(() => {\n  // Rebuild glass layer if user changes blur style\n  const list = views(\"SBSystemApertureContainerView\") || [];\n  for (let i = 0; i < list.length; i++) {\n    const old = list[i].viewWithTag_ ? list[i].viewWithTag_(GLASS_TAG) : null;\n    if (old && old.removeFromSuperview_) old.removeFromSuperview_();\n  }\n  refreshAll();\n});\n\nonSwitch(on => { enabled = on; refreshAll(); });\nevery(1.5, refreshAll);\n"
 }
