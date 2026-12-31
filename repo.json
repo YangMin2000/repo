@@ -45,12 +45,12 @@
     {
       "id": "com.yangmin2000.liquiddynamicisland",
       "name": "Liquid Dynamic Island",
-      "version": "1.5.0",
+      "version": "2.0.0",
       "author": "YangMin2000",
-      "description": "Kính lỏng siêu trong suốt tối ưu 120fps: bỏ hẳn timer quét lặp, tắt rasterize/groupOpacity nặng, không viền không bóng.",
+      "description": "Giữ nguyên giao diện gốc Dynamic Island, chỉ thay nền thành kính lỏng siêu trong suốt (không viền/bóng), xóa khung đen vuông sau sóng âm nhạc, tối ưu 120fps.",
       "section": "Status Bar",
-      "file": "packages/com.yangmin2000.liquiddynamicisland-1.5.0.json",
-      "sha256": "2df1b7ddf8989dd58de5a6b039b44bc1ecfb2ebd72fe08bf166a60f6b2cf9869"
+      "file": "packages/com.yangmin2000.liquiddynamicisland-2.0.0.json",
+      "sha256": "8954175dcd9c2697efa4b734c696e118a997463e1dbe640aeedcd160186d4bff"
     }
   ]
 }
