@@ -1,0 +1,17 @@
+{
+  "id": "com.yangmin2000.newgridswitcher",
+  "name": "NewGridSwitcher",
+  "version": "1.0.0",
+  "author": "relative2 (ported by YangMin2000)",
+  "description": "Đổi giao diện trình đa nhiệm (App Switcher) sang dạng lưới trên iPhone.",
+  "section": "SpringBoard",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Bật NewGridSwitcher",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "var settingsCls = cls(\"SBAppSwitcherSettings\");\nif (settingsCls && pref(\"enabled\")) {\n  hook(settingsCls, \"switcherStyle\", function(self, orig) { return 2; });\n  hook(settingsCls, \"effectiveSwitcherStyle\", function(self, orig) { return 2; });\n  hook(settingsCls, \"shouldSimplifyForOptions:\", function(self, orig, opts) { return false; });\n}\nvar domainCls = cls(\"SBAppSwitcherDomain\");\nif (domainCls && pref(\"enabled\")) {\n  var root = domainCls.rootSettings();\n  if (root && root.setSwitcherStyle_) { root.setSwitcherStyle_(2); }\n}\n"
+}
