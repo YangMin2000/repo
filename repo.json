@@ -1,0 +1,25 @@
+{
+  "name": "YangMin2000 jinsb Repo",
+  "description": "Custom tweaks ported for jinsb",
+  "author": "YangMin2000",
+  "tweaks": [
+    {
+      "id": "com.port.newgridswitcher",
+      "name": "NewGridSwitcher",
+      "version": "1.0.0",
+      "author": "relative2 (ported)",
+      "description": "Đổi giao diện trình đa nhiệm (App Switcher) sang dạng lưới trên iPhone.",
+      "category": "Multitasking",
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/tweaks/NewGridSwitcher.xm",
+      "enabledByDefault": false,
+      "settings": [
+        {
+          "key": "NewGridSwitcherEnabled",
+          "type": "bool",
+          "title": "Bật NewGridSwitcher",
+          "default": true
+        }
+      ]
+    }
+  ]
+}
