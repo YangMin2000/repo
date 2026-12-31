@@ -1,0 +1,32 @@
+{
+  "id": "com.yangmin2000.cleardynamicisland",
+  "name": "Clear Dynamic Island",
+  "version": "1.0.0",
+  "author": "YangMin2000",
+  "description": "Làm trong suốt Dynamic Island cả khi không hoạt động và khi đang hoạt động.",
+  "section": "Status Bar",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Bật Clear Dynamic Island",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "opacity",
+      "title": "Độ mờ nền (%)",
+      "kind": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 80,
+      "step": 5
+    },
+    {
+      "key": "hideBorder",
+      "title": "Ẩn viền / bóng đổ",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "const UIColor = cls(\"UIColor\");\nlet enabled = true;\n\nfunction getAlpha() {\n  const pct = Number(pref(\"opacity\"));\n  return Number.isNaN(pct) ? 0.0 : Math.max(0.0, Math.min(1.0, pct / 100.0));\n}\n\nfunction clearIslandView(v) {\n  if (!v) return;\n  const a = enabled ? getAlpha() : 1.0;\n  try {\n    if (v.setBackgroundColor_) {\n      v.setBackgroundColor_(a <= 0.01 ? UIColor.clearColor() : UIColor.colorWithWhite_alpha_(0.0, a));\n    }\n    if (v.layer) {\n      const l = v.layer();\n      if (l) {\n        if (l.setBackgroundColor_) {\n          l.setBackgroundColor_((a <= 0.01 ? UIColor.clearColor() : UIColor.colorWithWhite_alpha_(0.0, a)).CGColor());\n        }\n        if (pref(\"hideBorder\") !== false && l.setBorderWidth_) {\n          l.setBorderWidth_(0.0);\n        }\n      }\n    }\n    const subs = v.subviews() || [];\n    for (let i = 0; i < subs.length; i++) {\n      const sub = subs[i];\n      const cn = String(sub.class().description());\n      if (\n        cn.includes(\"Background\") ||\n        cn.includes(\"Platter\") ||\n        cn.includes(\"Backdrop\") ||\n        cn.includes(\"Capsule\") ||\n        cn.includes(\"Shadow\") ||\n        cn.includes(\"Cutout\") ||\n        cn.includes(\"Pill\")\n      ) {\n        if (sub.setBackgroundColor_) sub.setBackgroundColor_(UIColor.clearColor());\n        if (sub.setAlpha_) sub.setAlpha_(a);\n      }\n    }\n  } catch (e) {}\n}\n\nconst TARGET_CLASSES = [\n  \"SBSystemApertureContainerView\",\n  \"SBSystemApertureBackgroundView\",\n  \"SBSystemAperturePlatterView\",\n  \"SBSystemApertureElementViewController\",\n  \"_SBSystemApertureBackgroundView\"\n];\n\nfor (let i = 0; i < TARGET_CLASSES.length; i++) {\n  const cn = TARGET_CLASSES[i];\n  hook(cn, \"layoutSubviews\", (self, orig) => {\n    orig();\n    clearIslandView(self);\n  });\n}\n\nfunction refreshAll() {\n  for (let i = 0; i < TARGET_CLASSES.length; i++) {\n    const list = views(TARGET_CLASSES[i]) || [];\n    for (let j = 0; j < list.length; j++) {\n      clearIslandView(list[j]);\n    }\n  }\n}\n\nonPrefs(refreshAll);\nonSwitch(on => { enabled = on; refreshAll(); });\nevery(1.0, refreshAll);\n"
+}
