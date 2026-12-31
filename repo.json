@@ -41,6 +41,16 @@
       "section": "Status Bar",
       "file": "packages/com.yangmin2000.cleardynamicisland-1.0.0.json",
       "sha256": "62f036f8eb6203c5528785c9b3d8060a2e29f7474697d8979d0fe76987b8613b"
+    },
+    {
+      "id": "com.yangmin2000.liquiddynamicisland",
+      "name": "Liquid Dynamic Island",
+      "version": "1.0.0",
+      "author": "YangMin2000",
+      "description": "Biến nền Dynamic Island thành kính mờ Liquid Glass siêu mượt, tùy chỉnh kiểu kính, độ mờ và bo góc.",
+      "section": "Status Bar",
+      "file": "packages/com.yangmin2000.liquiddynamicisland-1.0.0.json",
+      "sha256": "614f0176849c77d90a928fe8d973c6b19b6a3a19d220df0f830fca48c6534f5b"
     }
   ]
 }
