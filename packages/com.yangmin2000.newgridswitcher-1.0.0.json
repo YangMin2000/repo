@@ -1,7 +1,7 @@
 {
   "id": "com.yangmin2000.newgridswitcher",
   "name": "NewGridSwitcher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "relative2 (ported by YangMin2000)",
   "description": "Đổi giao diện trình đa nhiệm (App Switcher) sang dạng lưới trên iPhone.",
   "section": "SpringBoard",
@@ -13,5 +13,5 @@
       "default": true
     }
   ],
-  "script": "var settingsCls = cls(\"SBAppSwitcherSettings\");\nif (settingsCls && pref(\"enabled\")) {\n  hook(settingsCls, \"switcherStyle\", function(self, orig) { return 2; });\n  hook(settingsCls, \"effectiveSwitcherStyle\", function(self, orig) { return 2; });\n  hook(settingsCls, \"shouldSimplifyForOptions:\", function(self, orig, opts) { return false; });\n}\nvar domainCls = cls(\"SBAppSwitcherDomain\");\nif (domainCls && pref(\"enabled\")) {\n  var root = domainCls.rootSettings();\n  if (root && root.setSwitcherStyle_) { root.setSwitcherStyle_(2); }\n}\n"
+  "script": "let enabled = true;\n\nfunction applySwitcherStyle() {\n  const domain = cls(\"SBAppSwitcherDomain\");\n  if (domain && domain.rootSettings) {\n    const root = domain.rootSettings();\n    if (root && root.setSwitcherStyle_) {\n      root.setSwitcherStyle_(enabled ? 2 : 1);\n    }\n  }\n}\n\nhook(\"SBAppSwitcherSettings\", \"switcherStyle\", (self, orig) => {\n  if (!enabled) return orig();\n  return 2;\n});\n\nhook(\"SBAppSwitcherSettings\", \"effectiveSwitcherStyle\", (self, orig) => {\n  if (!enabled) return orig();\n  return 2;\n});\n\nhook(\"SBAppSwitcherSettings\", \"shouldSimplifyForOptions:\", (self, orig, opts) => {\n  if (!enabled) return orig();\n  return false;\n});\n\nonPrefs(() => {\n  enabled = pref(\"enabled\") !== false;\n  applySwitcherStyle();\n});\n\nonSwitch(on => {\n  enabled = on;\n  applySwitcherStyle();\n});\n\napplySwitcherStyle();\n"
 }
