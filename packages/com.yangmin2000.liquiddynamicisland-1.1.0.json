@@ -1,46 +1,40 @@
 {
   "id": "com.yangmin2000.liquiddynamicisland",
   "name": "Liquid Dynamic Island",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "author": "YangMin2000",
-  "description": "Liquid Glass thật trên Dynamic Island, xóa cục đen phía sau sóng âm nhảy (waveform) khi nghe nhạc.",
+  "description": "Kính Liquid Glass trong suốt mặc định ngay khi cài (mờ 45%, viền kính sáng), xóa nền đen phía sau sóng âm nhạc, tối ưu mượt không giật khựng.",
   "section": "Status Bar",
   "prefs": [
     {
-      "key": "enabled",
-      "title": "Bật Liquid Dynamic Island",
-      "kind": "switch",
-      "default": true
-    },
-    {
-      "key": "glassStyle",
-      "title": "Kiểu kính Liquid Glass",
-      "kind": "choice",
-      "default": "Liquid Light",
+      "key": "style",
+      "label": "Kiểu kính Liquid Glass",
+      "type": "select",
       "options": [
+        "Liquid Clear",
         "Liquid Light",
-        "Liquid Ultra Thin",
         "Liquid Dark"
-      ]
+      ],
+      "default": "Liquid Clear"
     },
     {
-      "key": "glassAlpha",
-      "title": "Độ đậm kính (%)",
-      "kind": "slider",
-      "default": 85,
-      "min": 20,
+      "key": "opacity",
+      "label": "Độ đậm kính (%)",
+      "type": "slider",
+      "min": 15,
       "max": 100,
-      "step": 5
+      "step": 5,
+      "default": 45
     },
     {
-      "key": "cornerRadius",
-      "title": "Bo góc kính (px)",
-      "kind": "slider",
-      "default": 28,
-      "min": 12,
-      "max": 48,
-      "step": 2
+      "key": "radius",
+      "label": "Bo góc kính (px)",
+      "type": "slider",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "default": 44
     }
   ],
-  "script": "const UIVisualEffectView = cls(\"UIVisualEffectView\");\nconst UIBlurEffect = cls(\"UIBlurEffect\");\nconst UIColor = cls(\"UIColor\");\n\nlet enabled = true;\nconst GLASS_TAG = 0x4C514449; // \"LQDI\"\n\nfunction getBlurStyle() {\n  const mode = pref(\"glassStyle\") || \"Liquid Light\";\n  if (mode === \"Liquid Light\") return 1;      // UIBlurEffectStyleLight (bright frosted glass)\n  if (mode === \"Liquid Ultra Thin\") return 6; // UIBlurEffectStyleSystemUltraThinMaterial\n  if (mode === \"Liquid Dark\") return 2;       // UIBlurEffectStyleDark\n  return 1;\n}\n\nfunction stripDarkBoxes(view, depth) {\n  if (!view || depth > 5) return;\n  try {\n    const subs = view.subviews() || [];\n    for (let i = 0; i < subs.length; i++) {\n      const sub = subs[i];\n      if (sub.tag && sub.tag() === GLASS_TAG) continue;\n      const cn = String(sub.class().description());\n\n      // Remove black cutout / box behind the Dynamic Island and audio waveform!\n      const isDarkBacking =\n        cn.includes(\"Background\") ||\n        cn.includes(\"Platter\") ||\n        cn.includes(\"Backdrop\") ||\n        cn.includes(\"Shadow\") ||\n        cn.includes(\"Keyline\") ||\n        cn.includes(\"Cutout\") ||\n        cn.includes(\"Fill\") ||\n        cn.includes(\"Dim\");\n\n      if (isDarkBacking) {\n        if (sub.setBackgroundColor_) sub.setBackgroundColor_(UIColor.clearColor());\n        if (sub.setAlpha_) sub.setAlpha_(0.0);\n      }\n\n      // Clear solid black box behind the audio waveform / visualizer while keeping bars visible\n      if (cn.includes(\"Waveform\") || cn.includes(\"Visualizer\") || cn.includes(\"Equalizer\") || cn.includes(\"AudioLevel\") || cn.includes(\"Spectrum\")) {\n        if (sub.setBackgroundColor_) sub.setBackgroundColor_(UIColor.clearColor());\n        if (sub.setOpaque_) sub.setOpaque_(false);\n        const wSubs = sub.subviews() || [];\n        for (let j = 0; j < wSubs.length; j++) {\n          const ws = wSubs[j];\n          if (ws.setBackgroundColor_) ws.setBackgroundColor_(UIColor.clearColor());\n        }\n      }\n\n      stripDarkBoxes(sub, depth + 1);\n    }\n  } catch (e) {}\n}\n\nfunction applyLiquidGlass(v) {\n  if (!v || !v.bounds) return;\n  try {\n    const b = v.bounds();\n    if (!b || b[2] <= 0 || b[3] <= 0) return;\n\n    let glass = v.viewWithTag_ ? v.viewWithTag_(GLASS_TAG) : null;\n\n    if (!enabled) {\n      if (glass) glass.setHidden_(true);\n      return;\n    }\n\n    const alpha = Math.max(0.2, Math.min(1.0, (Number(pref(\"glassAlpha\")) || 85) / 100.0));\n    if (v.setBackgroundColor_) v.setBackgroundColor_(UIColor.clearColor());\n    if (v.setOpaque_) v.setOpaque_(false);\n\n    stripDarkBoxes(v, 0);\n\n    if (!glass && UIVisualEffectView && UIBlurEffect) {\n      const eff = UIBlurEffect.effectWithStyle_(getBlurStyle());\n      glass = UIVisualEffectView.alloc().initWithEffect_(eff);\n      glass.setTag_(GLASS_TAG);\n      glass.setUserInteractionEnabled_(false);\n      glass.setClipsToBounds_(true);\n      v.insertSubview_atIndex_(glass, 0);\n    }\n\n    if (glass) {\n      glass.setFrame_(b);\n      glass.setAlpha_(alpha);\n      glass.setHidden_(false);\n      if (glass.layer && glass.layer()) {\n        const l = glass.layer();\n        const r = Number(pref(\"cornerRadius\"));\n        l.setCornerRadius_(Number.isNaN(r) ? Math.min(b[2], b[3]) / 2.0 : r);\n        l.setMasksToBounds_(true);\n      }\n    }\n  } catch (e) {}\n}\n\nhook(\"SBSystemApertureContainerView\", \"layoutSubviews\", (self, orig) => {\n  orig();\n  applyLiquidGlass(self);\n});\n\nfunction refreshAll() {\n  const list = views(\"SBSystemApertureContainerView\") || [];\n  for (let i = 0; i < list.length; i++) {\n    applyLiquidGlass(list[i]);\n  }\n}\n\nonPrefs(() => {\n  // Rebuild glass layer if user changes blur style\n  const list = views(\"SBSystemApertureContainerView\") || [];\n  for (let i = 0; i < list.length; i++) {\n    const old = list[i].viewWithTag_ ? list[i].viewWithTag_(GLASS_TAG) : null;\n    if (old && old.removeFromSuperview_) old.removeFromSuperview_();\n  }\n  refreshAll();\n});\n\nonSwitch(on => { enabled = on; refreshAll(); });\nevery(1.5, refreshAll);\n"
+  "script": "(() => {\n  const GLASS_TAG = 992027;\n  let running = true;\n\n  function clear() {\n    try { return UIColor.clearColor(); } catch (e) { return null; }\n  }\n\n  function whiteBorder() {\n    try { return UIColor.colorWithWhite_alpha_(1.0, 0.25).CGColor; } catch (e) { return null; }\n  }\n\n  function isDarkColor(col) {\n    if (!col) return false;\n    try {\n      const desc = String(col);\n      if (desc.includes(\"0 0 0 1\") || desc.includes(\"UIExtendedGrayColorSpace 0 1\") || desc.includes(\"black\")) return true;\n      return false;\n    } catch (e) {\n      return false;\n    }\n  }\n\n  function getBlurStyle() {\n    const mode = pref(\"style\") || \"Liquid Clear\";\n    if (mode === \"Liquid Dark\") return 19; // systemUltraThinMaterialDark\n    if (mode === \"Liquid Light\") return 14; // systemUltraThinMaterialLight\n    return 11; // systemUltraThinMaterial (true frosted Liquid Glass)\n  }\n\n  function applyGlass(container) {\n    if (!container || !running) return;\n    try {\n      const existing = container.viewWithTag_(GLASS_TAG);\n      const radius = Number(pref(\"radius\") || 44);\n      const alpha = Math.max(0.15, Math.min(1.0, Number(pref(\"opacity\") || 45) / 100.0));\n      const c = clear();\n      const borderCol = whiteBorder();\n\n      if (c) {\n        container.backgroundColor = c;\n        if (container.setOpaque_) container.setOpaque_(false);\n      }\n      if (container.layer) {\n        container.layer.cornerRadius = radius;\n        if (c) container.layer.backgroundColor = c.CGColor;\n      }\n\n      if (!existing) {\n        const blur = UIVisualEffectView.alloc().initWithEffect_(UIBlurEffect.effectWithStyle_(getBlurStyle()));\n        blur.tag = GLASS_TAG;\n        blur.frame = container.bounds;\n        blur.autoresizingMask = 18; // flexibleWidth | flexibleHeight\n        blur.userInteractionEnabled = false;\n        blur.alpha = alpha;\n        blur.clipsToBounds = true;\n        if (blur.layer) {\n          blur.layer.cornerRadius = radius;\n          blur.layer.borderWidth = 0.8;\n          if (borderCol) blur.layer.borderColor = borderCol;\n        }\n        container.insertSubview_atIndex_(blur, 0);\n      } else {\n        existing.alpha = alpha;\n        if (existing.layer) {\n          existing.layer.cornerRadius = radius;\n          existing.layer.borderWidth = 0.8;\n          if (borderCol) existing.layer.borderColor = borderCol;\n        }\n      }\n    } catch (e) {}\n  }\n\n  function cleanSubtree(view, depth) {\n    if (!view || depth > 6 || !running) return;\n    try {\n      const name = String(view.class ? view.class() : \"\");\n      const c = clear();\n\n      if (\n        name.includes(\"Background\") ||\n        name.includes(\"Backdrop\") ||\n        name.includes(\"Platter\") ||\n        name.includes(\"Shadow\") ||\n        name.includes(\"Keyline\") ||\n        name.includes(\"Cutout\") ||\n        name.includes(\"Fill\") ||\n        name.includes(\"Dim\") ||\n        name.includes(\"Waveform\") ||\n        name.includes(\"Visualizer\") ||\n        name.includes(\"Equalizer\") ||\n        name.includes(\"AudioLevel\") ||\n        name.includes(\"Spectrum\")\n      ) {\n        if (c) {\n          view.backgroundColor = c;\n          if (view.setOpaque_) view.setOpaque_(false);\n          if (view.layer) view.layer.backgroundColor = c.CGColor;\n        }\n        if (name.includes(\"Shadow\") || name.includes(\"Dim\") || name.includes(\"Keyline\")) {\n          view.alpha = 0.0;\n        }\n      } else if (isDarkColor(view.backgroundColor)) {\n        if (c) {\n          view.backgroundColor = c;\n          if (view.setOpaque_) view.setOpaque_(false);\n        }\n      }\n\n      const subs = view.subviews;\n      if (subs && subs.count) {\n        const n = Math.min(subs.count, 16);\n        for (let i = 0; i < n; i++) {\n          cleanSubtree(subs.objectAtIndex_(i), depth + 1);\n        }\n      }\n    } catch (e) {}\n  }\n\n  function refreshAll() {\n    if (!running) return;\n    const targets = [\n      \"SBSystemApertureContainerView\",\n      \"SBSystemApertureElementView\",\n      \"SAUIElementView\"\n    ];\n    for (const clsName of targets) {\n      try {\n        const list = views(clsName) || [];\n        for (let i = 0; i < list.length; i++) {\n          const v = list[i];\n          applyGlass(v);\n          cleanSubtree(v, 0);\n        }\n      } catch (e) {}\n    }\n  }\n\n  hook(\"SBSystemApertureContainerView\", \"didMoveToWindow\", (self, orig) => {\n    orig();\n    if (!running) return;\n    after(0.05, () => {\n      applyGlass(self);\n      cleanSubtree(self, 0);\n    });\n  });\n\n  onPrefs(() => {\n    refreshAll();\n  });\n\n  onSwitch((on) => {\n    running = on;\n    if (on) {\n      refreshAll();\n    } else {\n      try {\n        const list = views(\"SBSystemApertureContainerView\") || [];\n        for (let i = 0; i < list.length; i++) {\n          const g = list[i].viewWithTag_(GLASS_TAG);\n          if (g) g.removeFromSuperview();\n        }\n      } catch (e) {}\n    }\n  });\n\n  every(1.5, () => {\n    if (running) refreshAll();\n  });\n\n  after(0.1, refreshAll);\n})();"
 }
