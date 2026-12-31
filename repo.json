@@ -10,8 +10,8 @@
       "description": "Đổi giao diện trình đa nhiệm (App Switcher) sang dạng lưới trên iPhone.",
       "section": "SpringBoard",
       "app": "com.apple.springboard",
-      "file": "tweaks/NewGridSwitcher.xm",
-      "sha256": "a8dfa6ead2a332faec1a7f6c89564ee7fab5624c79e07e47ab95fdf7d87c2856"
+      "file": "packages/com.yangmin2000.newgridswitcher-1.0.0.json",
+      "sha256": "5ed08a52314caef1ac01d1c31daa3f9cb259d460d5a0807931017a295cba7354"
     }
   ]
 }
