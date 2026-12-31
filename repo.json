@@ -9,7 +9,6 @@
       "author": "relative2 (ported by YangMin2000)",
       "description": "Đổi giao diện trình đa nhiệm (App Switcher) sang dạng lưới trên iPhone.",
       "section": "SpringBoard",
-      "app": "com.apple.springboard",
       "file": "packages/com.yangmin2000.newgridswitcher-1.0.1.json",
       "sha256": "f4f12ccf045eb68716e9729ec100c2d7d347a4a83675058722f7a965c6abc7ff"
     },
@@ -20,7 +19,6 @@
       "author": "Memories🇨🇳",
       "description": "iPadOS Stage Manager & Split View organizer for MilkyWay windows (requires MilkyWay enabled in Tweaks).",
       "section": "Multitasking",
-      "app": "com.apple.springboard",
       "file": "packages/com.YangMin2000.dynamicstage-1.5.json",
       "sha256": "eadeb1dbe3a840b9413943c9e7c8d3a679fb570c3f27c7d752515617849af5dc"
     },
@@ -31,7 +29,6 @@
       "author": "YangMin2000",
       "description": "Bàn phím siêu trong suốt, đổi màu chữ và chèn hình nền tùy chỉnh.",
       "section": "Keyboard",
-      "app": "com.apple.springboard",
       "file": "packages/com.yangmin2000.clearkeyboard-1.0.0.json",
       "sha256": "39148de8f29adfa8785f38448c962186df428c9bb3966f8fb3dbbc53dc077186"
     },
@@ -42,7 +39,6 @@
       "author": "YangMin2000",
       "description": "Làm trong suốt Dynamic Island cả khi không hoạt động và khi đang hoạt động.",
       "section": "Status Bar",
-      "app": "com.apple.springboard",
       "file": "packages/com.yangmin2000.cleardynamicisland-1.0.0.json",
       "sha256": "62f036f8eb6203c5528785c9b3d8060a2e29f7474697d8979d0fe76987b8613b"
     }
