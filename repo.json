@@ -45,12 +45,12 @@
     {
       "id": "com.yangmin2000.liquiddynamicisland",
       "name": "Liquid Dynamic Island",
-      "version": "1.3.0",
+      "version": "1.5.0",
       "author": "YangMin2000",
-      "description": "Kính Liquid Glass trong suốt mặc định ngay khi cài (mờ 45%, viền kính sáng), xóa nền đen phía sau sóng âm nhạc, tối ưu mượt không giật khựng.",
+      "description": "Kính lỏng siêu trong suốt tối ưu 120fps: bỏ hẳn timer quét lặp, tắt rasterize/groupOpacity nặng, không viền không bóng.",
       "section": "Status Bar",
-      "file": "packages/com.yangmin2000.liquiddynamicisland-1.3.0.json",
-      "sha256": "8a97c478dd0ef7f515026ed16e893ceda8c585715034af3a124206b68f97a0fb"
+      "file": "packages/com.yangmin2000.liquiddynamicisland-1.5.0.json",
+      "sha256": "2df1b7ddf8989dd58de5a6b039b44bc1ecfb2ebd72fe08bf166a60f6b2cf9869"
     }
   ]
 }
