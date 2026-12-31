@@ -23,6 +23,17 @@
       "app": "com.apple.springboard",
       "file": "packages/com.YangMin2000.dynamicstage-1.5.json",
       "sha256": "eadeb1dbe3a840b9413943c9e7c8d3a679fb570c3f27c7d752515617849af5dc"
+    },
+    {
+      "id": "com.yangmin2000.clearkeyboard",
+      "name": "ClearKeyboard",
+      "version": "1.0.0",
+      "author": "YangMin2000",
+      "description": "Bàn phím siêu trong suốt, đổi màu chữ và chèn hình nền tùy chỉnh.",
+      "section": "Keyboard",
+      "app": "com.apple.springboard",
+      "file": "packages/com.yangmin2000.clearkeyboard-1.0.0.json",
+      "sha256": "39148de8f29adfa8785f38448c962186df428c9bb3966f8fb3dbbc53dc077186"
     }
   ]
 }
