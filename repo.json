@@ -34,6 +34,17 @@
       "app": "com.apple.springboard",
       "file": "packages/com.yangmin2000.clearkeyboard-1.0.0.json",
       "sha256": "39148de8f29adfa8785f38448c962186df428c9bb3966f8fb3dbbc53dc077186"
+    },
+    {
+      "id": "com.yangmin2000.cleardynamicisland",
+      "name": "Clear Dynamic Island",
+      "version": "1.0.0",
+      "author": "YangMin2000",
+      "description": "Làm trong suốt Dynamic Island cả khi không hoạt động và khi đang hoạt động.",
+      "section": "Status Bar",
+      "app": "com.apple.springboard",
+      "file": "packages/com.yangmin2000.cleardynamicisland-1.0.0.json",
+      "sha256": "62f036f8eb6203c5528785c9b3d8060a2e29f7474697d8979d0fe76987b8613b"
     }
   ]
 }
