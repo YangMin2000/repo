@@ -12,6 +12,17 @@
       "app": "com.apple.springboard",
       "file": "packages/com.yangmin2000.newgridswitcher-1.0.1.json",
       "sha256": "f4f12ccf045eb68716e9729ec100c2d7d347a4a83675058722f7a965c6abc7ff"
+    },
+    {
+      "id": "com.YangMin2000.dynamicstage",
+      "name": "Dynamic Stage",
+      "version": "1.5",
+      "author": "Memories🇨🇳",
+      "description": "iPadOS Stage Manager & Split View organizer for MilkyWay windows (requires MilkyWay enabled in Tweaks).",
+      "section": "Multitasking",
+      "app": "com.apple.springboard",
+      "file": "packages/com.YangMin2000.dynamicstage-1.5.json",
+      "sha256": "eadeb1dbe3a840b9413943c9e7c8d3a679fb570c3f27c7d752515617849af5dc"
     }
   ]
 }
