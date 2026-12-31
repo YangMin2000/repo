@@ -7,7 +7,7 @@
       "name": "NewGridSwitcher",
       "version": "1.0.1",
       "author": "relative2 (ported by YangMin2000)",
-      "description": "Đổi giao diện trình đa nhiệm (App Switcher) sang dạng lưới trên iPhone.",
+      "description": "App Switcher dạng lưới cho SpringBoard.",
       "section": "SpringBoard",
       "file": "packages/com.yangmin2000.newgridswitcher-1.0.1.json",
       "sha256": "f4f12ccf045eb68716e9729ec100c2d7d347a4a83675058722f7a965c6abc7ff"
@@ -16,8 +16,8 @@
       "id": "com.YangMin2000.dynamicstage",
       "name": "Dynamic Stage",
       "version": "1.5",
-      "author": "Memories🇨🇳",
-      "description": "iPadOS Stage Manager & Split View organizer for MilkyWay windows (requires MilkyWay enabled in Tweaks).",
+      "author": "Memories",
+      "description": "Đa nhiệm cửa sổ nổi trên iPhone.",
       "section": "Multitasking",
       "file": "packages/com.YangMin2000.dynamicstage-1.5.json",
       "sha256": "eadeb1dbe3a840b9413943c9e7c8d3a679fb570c3f27c7d752515617849af5dc"
@@ -27,7 +27,7 @@
       "name": "ClearKeyboard",
       "version": "1.0.0",
       "author": "YangMin2000",
-      "description": "Bàn phím siêu trong suốt, đổi màu chữ và chèn hình nền tùy chỉnh.",
+      "description": "Làm trong suốt bàn phím iOS và hỗ trợ ảnh nền URL.",
       "section": "Keyboard",
       "file": "packages/com.yangmin2000.clearkeyboard-1.0.0.json",
       "sha256": "39148de8f29adfa8785f38448c962186df428c9bb3966f8fb3dbbc53dc077186"
@@ -37,7 +37,7 @@
       "name": "Clear Dynamic Island",
       "version": "1.0.0",
       "author": "YangMin2000",
-      "description": "Làm trong suốt Dynamic Island cả khi không hoạt động và khi đang hoạt động.",
+      "description": "Làm trong suốt nền Dynamic Island.",
       "section": "Status Bar",
       "file": "packages/com.yangmin2000.cleardynamicisland-1.0.0.json",
       "sha256": "62f036f8eb6203c5528785c9b3d8060a2e29f7474697d8979d0fe76987b8613b"
@@ -45,12 +45,8 @@
     {
       "id": "com.yangmin2000.liquiddynamicisland",
       "name": "Liquid Dynamic Island",
-      "version": "1.1.0",
+      "version": "1.3.0",
       "author": "YangMin2000",
-      "description": "Liquid Glass thật trên Dynamic Island, xóa cục đen phía sau sóng âm nhảy (waveform) khi nghe nhạc.",
+      "description": "Kính Liquid Glass trong suốt mặc định ngay khi cài (mờ 45%, viền kính sáng), xóa nền đen phía sau sóng âm nhạc, tối ưu mượt không giật khựng.",
       "section": "Status Bar",
-      "file": "packages/com.yangmin2000.liquiddynamicisland-1.1.0.json",
-      "sha256": "354759729d95047997d6868aab2185aaf7f0f71486bcd138f82eaf722de59ff7"
-    }
-  ]
-}
+      "file": "packages/com.yangmin200
