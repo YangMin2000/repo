@@ -1,0 +1,38 @@
+{
+  "id": "com.memories.split.island.pro",
+  "name": "Split Island Pro",
+  "version": "1.0.8",
+  "author": "Memories",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Ẩn sâu cả lớp nền trong lẫn ngoài Dynamic Island, giữ nguyên nền đen cho tác vụ và tối ưu mượt 60-120Hz.",
+  "prefs": [
+    {
+      "key": "enabled",
+      "kind": "toggle",
+      "title": "Bật Split Island Pro",
+      "default": true
+    },
+    {
+      "key": "refreshHz",
+      "kind": "slider",
+      "title": "Tần số quét tối ưu (Hz)",
+      "min": 60,
+      "max": 120,
+      "step": 10,
+      "default": 120
+    },
+    {
+      "key": "deepHide",
+      "kind": "toggle",
+      "title": "Ẩn sâu lớp nền trong & ngoài",
+      "default": true
+    },
+    {
+      "key": "keepTaskBg",
+      "kind": "toggle",
+      "title": "Giữ nền đen khi có tác vụ",
+      "default": true
+    }
+  ],
+  "script": "(function(){\n  var PREF_PREFIX = 'pref.com.memories.split.island.pro.';\n  function getPref(k, d){\n    try {\n      if (typeof prefs !== 'undefined' && prefs && typeof prefs.get === 'function') {\n        var v = prefs.get(k);\n        if (v !== undefined && v !== null) return v;\n      }\n    } catch(e) {}\n    return d;\n  }\n\n  var lastRun = 0;\n  function shouldThrottle(){\n    var hz = Number(getPref('refreshHz', 120)) || 120;\n    if (hz < 60) hz = 60;\n    if (hz > 120) hz = 120;\n    var minMs = Math.floor(1000 / hz);\n    var now = Date.now();\n    if (now - lastRun < minMs) return true;\n    lastRun = now;\n    return false;\n  }\n\n  function isBgLayerClass(clsName){\n    if (!clsName) return false;\n    return (\n      clsName.indexOf('CABackdropLayer') !== -1 ||\n      clsName.indexOf('CASDFLayer') !== -1 ||\n      clsName.indexOf('CASDFElementLayer') !== -1 ||\n      clsName.indexOf('_UIMultiLayer') !== -1\n    );\n  }\n\n  function clearLayerTree(layer, deepHide, depth){\n    if (!layer || depth > 8) return;\n    var cls = '';\n    try { cls = String(layer.className || layer); } catch(e) {}\n    if (cls.indexOf('CAPortalLayer') !== -1) return;\n\n    if (deepHide && isBgLayerClass(cls)) {\n      try { if (layer.setOpacity_) layer.setOpacity_(0); else layer.opacity = 0; } catch(e) {}\n      try { if (layer.setHidden_) layer.setHidden_(true); else layer.hidden = true; } catch(e) {}\n      try { if (layer.setBackgroundColor_) layer.setBackgroundColor_(null); } catch(e) {}\n    } else if (depth <= 2) {\n      try { if (layer.setBackgroundColor_) layer.setBackgroundColor_(null); } catch(e) {}\n    }\n\n    try {\n      var subs = layer.sublayers;\n      if (subs && subs.length) {\n        for (var i = 0; i < subs.length; i++) {\n          clearLayerTree(subs[i], deepHide, depth + 1);\n        }\n      }\n    } catch(e) {}\n  }\n\n  function clearViewTree(view, deepHide, depth){\n    if (!view || depth > 6) return;\n    var cls = '';\n    try { cls = String(view.className || view); } catch(e) {}\n\n    if (cls.indexOf('SBSystemApertureContentBorderView') !== -1 || cls.indexOf('VisualEffectView') !== -1) {\n      try { view.alpha = 0; } catch(e) {}\n      try { view.hidden = true; } catch(e) {}\n      return;\n    }\n\n    if (cls.indexOf('SAUIElementView') !== -1 || cls.indexOf('ScenePresentationView') !== -1) {\n      return;\n    }\n\n    try { if (view.setBackgroundColor_) view.setBackgroundColor_(null); } catch(e) {}\n    try {\n      if (view.layer) clearLayerTree(view.layer, deepHide, 0);\n    } catch(e) {}\n\n    try {\n      var subviews = view.subviews;\n      if (subviews && subviews.length) {\n        for (var i = 0; i < subviews.length; i++) {\n          clearViewTree(subviews[i], deepHide, depth + 1);\n        }\n      }\n    } catch(e) {}\n  }\n\n  function applyToContainer(container){\n    if (!getPref('enabled', true)) return;\n    if (shouldThrottle()) return;\n    var deepHide = !!getPref('deepHide', true);\n    clearViewTree(container, deepHide, 0);\n  }\n\n  function preserveTaskBg(vc){\n    if (!getPref('keepTaskBg', true)) return;\n    var keys = ['containerBackgroundParent', 'containerSubBackgroundParent'];\n    for (var i = 0; i < keys.length; i++) {\n      try {\n        var obj = vc.valueForKey_(keys[i]);\n        if (obj) {\n          try { obj.alpha = 1.0; } catch(e) {}\n          try { obj.hidden = false; } catch(e) {}\n        }\n      } catch(e) {}\n    }\n  }\n\n  hook('SBSystemApertureContainerView', 'layoutSubviews', function(self, orig){\n    try { if (typeof orig === 'function') orig(self); } catch(e) {}\n    try { applyToContainer(self); } catch(e) {}\n  });\n\n  hook('SBSystemApertureContainerView', 'didMoveToWindow', function(self, orig){\n    try { if (typeof orig === 'function') orig(self); } catch(e) {}\n    try { applyToContainer(self); } catch(e) {}\n  });\n\n  hook('SBSystemApertureViewController', 'viewWillAppear:', function(self, orig, animated){\n    try { if (typeof orig === 'function') orig(self, animated); } catch(e) {}\n    try { preserveTaskBg(self); } catch(e) {}\n  });\n})();"
+}
