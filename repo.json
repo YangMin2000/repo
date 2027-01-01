@@ -6,9 +6,9 @@
     {
       "id": "com.jinsb.ccstudio.ios27",
       "name": "CC Studio Glass & Color",
-      "version": "1.2.1",
+      "version": "1.2.3",
       "author": "Memories🇨🇳",
-      "description": "Tinh chỉnh Control Center & Now Playing cho tất cả iPhone qua app jinsb: bật hiệu ứng Liquid Glass trong suốt và khử nền đen ở sóng âm nhảy theo nhạc.",
+      "description": "Tinh chỉnh Control Center & Now Playing cho tất cả iPhone: bật Liquid Glass, chuyển chế độ iOS 18 (bỏ hẳn Glass), khử nền đen sóng âm và giữ thanh mép phải trong suốt.",
       "section": "Control Center",
       "icon": "IMG_7337.jpeg",
       "file": "package/cc-studio-pro.json"
