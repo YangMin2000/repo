@@ -3,7 +3,42 @@
   "name": "Always Island",
   "version": "1.2.0",
   "author": "Memories🇨🇳",
-  "description": "Luôn hiển thị viên thuốc Dynamic Island màu đen ngay cả khi không có hoạt động và khi chụp màn hình.",
-  "entry": "main.js",
-  "enabled": true
+  "maintainer": "Memories🇨🇳",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Hiện viên thuốc (Dynamic Island) liên tục trên màn hình và trong ảnh chụp màn hình, không chạy tác vụ nền.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "width",
+      "title": "Chiều rộng (pt)",
+      "kind": "slider",
+      "min": 90,
+      "max": 180,
+      "step": 1,
+      "default": 126
+    },
+    {
+      "key": "height",
+      "title": "Chiều cao (pt)",
+      "kind": "slider",
+      "min": 24,
+      "max": 48,
+      "step": 1,
+      "default": 37
+    },
+    {
+      "key": "offsetY",
+      "title": "Khoảng cách từ đỉnh (pt)",
+      "kind": "slider",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 11
+    }
+  ],
+  "script": "// Always Island · 1.2.0\nvar on = true;\nvar TAG = 20270423;\nvar pillWin = null;\nvar pillView = null;\n\nfunction safe(f) { try { return f(); } catch (e) { log(\"[AlwaysIsland] \" + String(e)); return null; } }\nfunction num(k, d) { var v = Number(pref(k)); return isNaN(v) ? d : v; }\n\nfunction removePill() {\n  safe(function () { if (pillView) { pillView.removeFromSuperview(); pillView = null; } });\n  safe(function () { if (pillWin) { pillWin.setHidden_(true); pillWin = null; } });\n}\n\nfunction makePillView(screenW) {\n  var w = num(\"width\", 126);\n  var h = num(\"height\", 37);\n  var y = num(\"offsetY\", 11);\n  var x = (screenW - w) / 2;\n  var v = cls(\"UIView\").alloc().initWithFrame_([x, y, w, h]);\n  v.setTag_(TAG);\n  v.setBackgroundColor_(cls(\"UIColor\").blackColor());\n  v.setUserInteractionEnabled_(false);\n  var L = v.layer();\n  L.setCornerRadius_(h / 2);\n  L.setCornerCurve_(\"continuous\");\n  L.setMasksToBounds_(true);\n  L.setZPosition_(9999);\n  return v;\n}\n\nfunction getActiveScene() {\n  var app = cls(\"UIApplication\").sharedApplication();\n  var scenes = app.connectedScenes();\n  if (!scenes) return null;\n  var list = scenes.allObjects ? scenes.allObjects() : [];\n  var fallback = null;\n  for (var i = 0; i < list.length; i++) {\n    var s = list[i];\n    if (s && s.isKindOfClass_(cls(\"UIWindowScene\"))) {\n      if (s.activationState() === 0) return s;\n      if (!fallback) fallback = s;\n    }\n  }\n  return fallback;\n}\n\nfunction findTopWindow() {\n  var wins = views(\"UIWindow\") || [];\n  var best = null;\n  var bestLevel = -999999;\n  for (var i = 0; i < wins.length; i++) {\n    var w = wins[i];\n    if (!w || w === pillWin || w.isHidden()) continue;\n    var lv = w.windowLevel();\n    if (lv >= bestLevel) { bestLevel = lv; best = w; }\n  }\n  return best;\n}\n\nfunction ensurePill() {\n  if (!on) { removePill(); return; }\n  safe(function () {\n    var screenW = cls(\"UIScreen\").mainScreen().bounds()[2] || 393;\n    var scene = getActiveScene();\n    if (scene) {\n      if (!pillWin) {\n        pillWin = cls(\"UIWindow\").alloc().initWithWindowScene_(scene);\n        pillWin.setWindowLevel_(1050);\n        pillWin.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        pillWin.setUserInteractionEnabled_(false);\n        pillWin.setHidden_(false);\n      }\n      var old = pillWin.viewWithTag_(TAG);\n      if (old) old.removeFromSuperview();\n      pillView = makePillView(screenW);\n      pillWin.addSubview_(pillView);\n      return;\n    }\n    var top = findTopWindow();\n    if (!top) { log(\"[AlwaysIsland] no window found\"); return; }\n    var existing = top.viewWithTag_(TAG);\n    if (existing) existing.removeFromSuperview();\n    pillView = makePillView(screenW);\n    top.addSubview_(pillView);\n  });\n}\n\nonPrefs(function () { removePill(); after(0.05, ensurePill); });\nonSwitch(function (v) { on = !!v; if (!on) removePill(); else after(0.05, ensurePill); });\nafter(0.2, ensurePill);\nevery(2.0, ensurePill);\nlog(\"[AlwaysIsland] 1.2.0 ready\", device.model, device.system);\n"
 }
