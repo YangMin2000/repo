@@ -1,0 +1,32 @@
+{
+  "id": "com.memories.split.island.pro",
+  "name": "Split Island Pro",
+  "version": "1.0.6",
+  "author": "Memories🇨🇳",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Ẩn sâu toàn bộ layer nền đen Dynamic Island (SDF/Backdrop/CALayer) trong SpringBoard, giữ nền đen tác vụ và tối ưu mượt 60-120Hz.",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Bật Split Island Pro",
+      "kind": "toggle",
+      "default": true
+    },
+    {
+      "key": "deepHide",
+      "title": "Ẩn sâu (SDF + Backdrop + nền CALayer)",
+      "kind": "toggle",
+      "default": true
+    },
+    {
+      "key": "refreshHz",
+      "title": "Mức mượt (60 - 120Hz)",
+      "kind": "slider",
+      "min": 60,
+      "max": 120,
+      "step": 10,
+      "default": 120
+    }
+  ],
+  "script": "(function() {\n  var lastApplyTime = 0;\n\n  function pref(key, def) {\n    try {\n      if (typeof prefs !== 'undefined' && prefs && prefs[key] !== undefined) return prefs[key];\n    } catch (e) {}\n    return def;\n  }\n\n  function getMinIntervalMs() {\n    var hz = Number(pref('refreshHz', 120));\n    if (!hz || hz < 60) hz = 60;\n    if (hz > 120) hz = 120;\n    return Math.floor(1000 / hz);\n  }\n\n  function classNameOf(obj) {\n    try {\n      if (!obj || !obj.class) return '';\n      var cls = obj.class();\n      return cls ? String(cls) : '';\n    } catch (e) {\n      return '';\n    }\n  }\n\n  function withNoAnim(fn) {\n    try {\n      var CATransaction = ObjC.classes.CATransaction;\n      if (CATransaction) {\n        CATransaction.begin();\n        CATransaction.setDisableActions_(true);\n        fn();\n        CATransaction.commit();\n        return;\n      }\n    } catch (e) {}\n    fn();\n  }\n\n  function deepHideLayer(layer, hide, depth) {\n    if (!layer || depth > 14) return;\n    var cname = classNameOf(layer);\n\n    // Giữ nguyên nội dung tác vụ được portal vào (ảnh bìa, sóng nhạc, Face ID)\n    if (cname === 'CAPortalLayer') return;\n\n    var isSdfOrBackdrop = (\n      cname === 'CABackdropLayer' ||\n      cname === 'CASDFLayer' ||\n      cname === 'CASDFElementLayer'\n    );\n\n    if (isSdfOrBackdrop) {\n      try {\n        layer.setOpacity_(hide ? 0.0 : 1.0);\n        layer.setHidden_(hide);\n      } catch (e) {}\n    }\n\n    if (hide && (cname === 'CALayer' || cname === '_UIMultiLayer')) {\n      try {\n        var UIColor = ObjC.classes.UIColor;\n        if (UIColor && layer.backgroundColor && layer.backgroundColor()) {\n          layer.setBackgroundColor_(UIColor.clearColor().CGColor());\n        }\n      } catch (e) {}\n    }\n\n    try {\n      var subs = layer.sublayers();\n      if (subs) {\n        var count = subs.count ? subs.count() : 0;\n        for (var i = 0; i < count; i++) {\n          deepHideLayer(subs.objectAtIndex_(i), hide, depth + 1);\n        }\n      }\n    } catch (e) {}\n  }\n\n  try {\n    var SBContainer = ObjC.classes.SBSystemApertureContainerView;\n    if (SBContainer && SBContainer['- layoutSubviews']) {\n      hook(SBContainer, '- layoutSubviews', {\n        after: function(self) {\n          var now = Date.now ? Date.now() : 0;\n          if (now - lastApplyTime < getMinIntervalMs()) return;\n          lastApplyTime = now;\n\n          var hide = !!pref('enabled', true) && !!pref('deepHide', true);\n          withNoAnim(function() {\n            try {\n              if (hide) {\n                var UIColor = ObjC.classes.UIColor;\n                if (UIColor) self.setBackgroundColor_(UIColor.clearColor());\n              }\n              var layer = self.layer();\n              if (layer) deepHideLayer(layer, hide, 0);\n            } catch (e) {}\n          });\n        }\n      });\n    }\n  } catch (e) {}\n\n  try {\n    var SBVC = ObjC.classes.SBSystemApertureViewController;\n    if (SBVC && SBVC['- viewWillLayoutSubviews']) {\n      hook(SBVC, '- viewWillLayoutSubviews', {\n        after: function(self) {\n          // Giữ nền đen cho các tác vụ (ảnh bìa / sóng nhạc / Face ID)\n          withNoAnim(function() {\n            var keys = ['containerBackgroundParent', 'containerSubBackgroundParent'];\n            for (var i = 0; i < keys.length; i++) {\n              try {\n                var v = self.valueForKey_(keys[i]);\n                if (v) {\n                  v.setAlpha_(1.0);\n                  v.setHidden_(false);\n                }\n              } catch (e) {}\n            }\n          });\n        }\n      });\n    }\n  } catch (e) {}\n})();"
+}
