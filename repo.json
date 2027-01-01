@@ -21,7 +21,7 @@
       "description": "Control Center gốc iOS 18 sắc nét: tắt toàn bộ Liquid Glass, bỏ ô vuông sau icon, tắt hiệu ứng nhún khi vuốt và giữ thanh 3 icon mép phải không nền.",
       "section": "Control Center",
       "icon": "IMG_7362.jpeg",
-      "file": "package/cc-ios18.json"
+      "file": "package/cc-ios18.v1.0.3.json"
     }
   ]
 }
