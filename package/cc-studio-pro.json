@@ -5,16 +5,13 @@
   "version": "1.2.1",
   "author": "Memories🇨🇳",
   "category": "Control Center",
-  "description": "Tinh chỉnh Control Center & Now Playing cho iPhone 15 (iOS 27.0.1) qua app jinsb: bật hiệu ứng Liquid Glass trong suốt và khử nền đen ở sóng âm nhảy theo nhạc.",
+  "description": "Tinh chỉnh Control Center & Now Playing cho tất cả iPhone qua app jinsb: bật hiệu ứng Liquid Glass trong suốt và khử nền đen ở sóng âm nhảy theo nhạc.",
   "compatibility": {
     "devices": [
-      "iPhone 15",
-      "iPhone 15 Plus",
-      "iPhone 15 Pro",
-      "iPhone 15 Pro Max"
+      "All iPhone"
     ],
-    "iosMin": "27.0",
-    "iosMax": "27.0.1",
+    "iosMin": "15.0",
+    "iosMax": "99.0",
     "runtime": "jinsb-js-bridge"
   },
   "entry": "control-center-tweak.js",
