@@ -1,6 +1,6 @@
 {
   "name": "Memories🇨🇳",
-  "url": "https://YangMin2000.github.io/repo/repo.json",
+  "description": "Memories🇨🇳 jinsb repo",
   "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
     {
@@ -8,8 +8,6 @@
       "name": "Privacy Tilt — S25 Style",
       "version": "2.9.0",
       "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/privacy-tilt.v2.9.0.json"
     },
@@ -18,8 +16,6 @@
       "name": "Always Island",
       "version": "1.2.0",
       "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/always-island.v1.2.0.json"
     },
@@ -28,20 +24,16 @@
       "name": "Split Island",
       "version": "1.2.2",
       "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/split-island.v1.2.2.json"
     },
     {
       "id": "com.memories.split.island.pro",
       "name": "Split Island Pro",
-      "version": "1.0.0",
+      "version": "1.0.3",
       "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/split-island-pro.v1.0.0.json"
+      "file": "package/split-island-pro.v1.0.3.json"
     }
   ]
 }
