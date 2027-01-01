@@ -1,16 +1,22 @@
 {
   "name": "Memories🇨🇳",
-  "description": "CC Studio Repository — Tweak Control Center by Memories🇨🇳",
-  "icon": "IMG_7337.jpeg",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "description": "Custom iOS Control Center & Privacy tweaks by Memories🇨🇳",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
     {
       "id": "com.memories.cc.ios18",
       "name": "CC Studio — iOS 18",
       "version": "6.0.0",
       "author": "Memories🇨🇳",
-      "description": "Chuẩn iOS 18 với thẻ vuông bo góc (squircle) tách biệt rõ nét trên từng icon, nền blur xám nằm sau cùng không đè icon, ẩn nền khung Dock và tắt độ nảy spring (Wi-Fi, icon, mục âm nhạc).",
+      "maintainer": "Memories🇨🇳",
       "section": "Control Center",
-      "icon": "IMG_7362.jpeg",
+      "description": "Control Center phong cách iOS 18: ô vuông bo góc tách biệt rõ từng icon, ẩn nền Dock, không nảy/bounce.",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg",
+      "compatibility": "All iPhone",
+      "min_ios": "15.0",
+      "max_ios": "99.0",
       "file": "package/cc-ios18.v6.0.0.json"
     },
     {
@@ -18,30 +24,28 @@
       "name": "CC Studio — Liquid Glass",
       "version": "1.0.2",
       "author": "Memories🇨🇳",
-      "description": "Control Center hiệu ứng Liquid Glass trong suốt kèm đầy đủ tinh chỉnh.",
+      "maintainer": "Memories🇨🇳",
       "section": "Control Center",
-      "icon": "IMG_7337.jpeg",
+      "description": "Control Center phong cách Liquid Glass trong suốt.",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "compatibility": "All iPhone",
+      "min_ios": "15.0",
+      "max_ios": "99.0",
       "file": "package/cc-studio-pro.v1.0.2.json"
-    },
-    {
-      "id": "com.memories.dynamic.banner",
-      "name": "Dynamic Banner — iOS 18",
-      "version": "1.0.1",
-      "author": "Memories🇨🇳",
-      "description": "Biến thanh thông báo (banner) thành viên thuốc đen bo tròn kiểu Dynamic Island, giữ nguyên 100% chữ/icon và không ảnh hưởng Trung tâm thông báo màn hình khóa.",
-      "section": "Notifications",
-      "icon": "IMG_7362.jpeg",
-      "file": "package/dynamic-banner.v1.0.1.json"
     },
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Memories🇨🇳",
-      "description": "Chế độ Privacy Display chuyên sâu: độ tối tăng mượt theo góc nghiêng, lọc rung tay, tự tắt khi xoay ngang xem phim/chơi game và chống kẹt đen màn hình.",
+      "maintainer": "Memories🇨🇳",
       "section": "Privacy",
-      "icon": "IMG_7337.jpeg",
-      "file": "package/privacy-tilt.v2.0.0.json"
+      "description": "Nghiêng máy để làm tối màn hình chống nhìn trộm theo cảm biến gia tốc (chưa ổn định trên một số máy, đang chờ log kiểm tra).",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "compatibility": "All iPhone",
+      "min_ios": "15.0",
+      "max_ios": "99.0",
+      "file": "package/privacy-tilt.v2.1.0.json"
     }
   ]
 }
