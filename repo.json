@@ -37,13 +37,13 @@
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.3.8",
+      "version": "2.3.9",
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "description": "Nghiêng trái/phải để làm đen hoàn toàn màn hình kiểu S25, tối ưu nhẹ SpringBoard, mượt ~30Hz và giữ nguyên 100% cảm ứng.",
-      "file": "package/privacy-tilt.v2.3.8.json",
+      "description": "Nghiêng nhẹ tối dần, nghiêng nhiều đen hoàn toàn 100% kiểu S25. Chạy 60Hz mượt mà và giữ nguyên cảm ứng khi tối.",
+      "file": "package/privacy-tilt.v2.3.9.json",
       "compatibility": {
         "devices": "All iPhone",
         "ios": "15.0 - 99.0"
