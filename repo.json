@@ -37,13 +37,13 @@
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.4.11",
+      "version": "2.5.0",
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "description": "Nghiêng trái/phải tối màn hình kiểu S25 kèm thanh trượt chỉnh góc (10° - 30°) và tùy chọn tự mở khóa 120Hz cho máy ProMotion. Chống run tay và giữ 100% cảm ứng.",
-      "file": "package/privacy-tilt.v2.4.11.json",
+      "description": "Nghiêng trái/phải tối màn hình kiểu S25 kèm thanh trượt chỉnh góc (10° - 30°), chống run tay, tự mở khóa 120Hz và giữ 100% cảm ứng.",
+      "file": "package/privacy-tilt.v2.5.0.json",
       "compatibility": {
         "devices": "All iPhone",
         "ios": "15.0 - 99.0"
