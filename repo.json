@@ -21,7 +21,7 @@
       "description": "Control Center chuẩn iOS 18: nền màn hình chính blur tối mịn, gỡ sạch Liquid Glass từng module, nút tròn giữ màu icon gốc, tắt lò xo & nảy khi vào Wi-Fi.",
       "section": "Control Center",
       "icon": "IMG_7362.jpeg",
-      "file": "package/cc-studio-v3.2.json"
+      "file": "package/cc-ios18.v3.2.0.json"
     }
   ]
 }
