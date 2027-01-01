@@ -1,0 +1,9 @@
+{
+  "id": "com.memories.always.island",
+  "name": "Always Island",
+  "version": "1.2.0",
+  "author": "Memories🇨🇳",
+  "description": "Luôn hiển thị viên thuốc Dynamic Island màu đen ngay cả khi không có hoạt động và khi chụp màn hình.",
+  "entry": "main.js",
+  "enabled": true
+}
