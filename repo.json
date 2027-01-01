@@ -37,13 +37,13 @@
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.4.0",
+      "version": "2.4.2",
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "description": "Nghiêng nhẹ tối đậm nhanh, nghiêng nhiều đen hẳn kiểu S25. Có deadzone chống run tay, không chống chủ nhìn, chạy 60Hz và giữ 100% cảm ứng.",
-      "file": "package/privacy-tilt.v2.4.0.json",
+      "description": "Vùng an toàn rộng không bị tối khi lỡ nghiêng nhẹ, chỉ khi nghiêng rõ (>14°) mới tối từ từ tới đen 100% kiểu S25. Chạy 60Hz và giữ 100% cảm ứng.",
+      "file": "package/privacy-tilt.v2.4.2.json",
       "compatibility": {
         "devices": "All iPhone",
         "ios": "15.0 - 99.0"
