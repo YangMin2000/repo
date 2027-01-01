@@ -26,12 +26,22 @@
     {
       "id": "com.memories.dynamic.banner",
       "name": "Dynamic Banner — iOS 18",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Memories🇨🇳",
-      "description": "Biến thanh thông báo (banner) thành dạng viên thuốc đen đặc kiểu Dynamic Island như iOS, dễ đọc tin nhắn, không viền kính/bóng đổ.",
+      "description": "Biến thanh thông báo (banner) thành viên thuốc đen bo tròn kiểu Dynamic Island, giữ nguyên 100% chữ/icon và không ảnh hưởng Trung tâm thông báo màn hình khóa.",
       "section": "Notifications",
       "icon": "IMG_7362.jpeg",
-      "file": "package/dynamic-banner.v1.0.0.json"
+      "file": "package/dynamic-banner.v1.0.1.json"
+    },
+    {
+      "id": "com.memories.privacy.tilt",
+      "name": "Privacy Tilt — S25 Style",
+      "version": "2.0.0",
+      "author": "Memories🇨🇳",
+      "description": "Chế độ Privacy Display chuyên sâu: độ tối tăng mượt theo góc nghiêng, lọc rung tay, tự tắt khi xoay ngang xem phim/chơi game và chống kẹt đen màn hình.",
+      "section": "Privacy",
+      "icon": "IMG_7337.jpeg",
+      "file": "package/privacy-tilt.v2.0.0.json"
     }
   ]
 }
