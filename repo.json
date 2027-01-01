@@ -9,8 +9,10 @@
       "name": "CC Studio — iOS 18",
       "version": "6.0.0",
       "author": "Memories🇨🇳",
+      "maintainer": "Memories🇨🇳",
       "section": "Control Center",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg",
+      "description": "Giao diện Control Center theo phong cách iOS 18 nguyên bản.",
       "file": "package/cc-ios18.v6.0.0.json",
       "compatibility": {
         "devices": "All iPhone",
@@ -22,8 +24,10 @@
       "name": "CC Studio — Liquid Glass",
       "version": "1.0.2",
       "author": "Memories🇨🇳",
+      "maintainer": "Memories🇨🇳",
       "section": "Control Center",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "description": "Giao diện Control Center trong suốt hiệu ứng Liquid Glass.",
       "file": "package/cc-studio-pro.v1.0.2.json",
       "compatibility": {
         "devices": "All iPhone",
@@ -33,11 +37,13 @@
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.3.3",
+      "version": "2.3.8",
       "author": "Memories🇨🇳",
+      "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/privacy-tilt.v2.3.3.json",
+      "description": "Nghiêng trái/phải để làm đen hoàn toàn màn hình kiểu S25, tối ưu nhẹ SpringBoard, mượt ~30Hz và giữ nguyên 100% cảm ứng.",
+      "file": "package/privacy-tilt.v2.3.8.json",
       "compatibility": {
         "devices": "All iPhone",
         "ios": "15.0 - 99.0"
