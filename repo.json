@@ -1,7 +1,16 @@
 {
   "name": "Memories🇨🇳",
-  "author": "Memories🇨🇳",
-  "maintainer": "Memories🇨🇳",
+
+```json
+{
+  "name": "Memories🇨🇳",
+  "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+  "description":
+
+```json
+{
+  "name": "Memories🇨🇳",
+  "url": "https://YangMin2000.github.io/repo/repo.json",
   "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
     {
@@ -12,12 +21,7 @@
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "description": "Nghiêng trái/phải tối màn hình kiểu S25 kèm thanh trượt chỉnh góc (10° - 30°), chống run tay, tự mở khóa 120Hz và giữ 100% cảm ứng.",
-      "file": "package/privacy-tilt.v2.9.0.json",
-      "compatibility": {
-        "devices": "All iPhone",
-        "ios": "15.0 - 99.0"
-      }
+      "file": "package/privacy-tilt.v2.9.0.json"
     },
     {
       "id": "com.memories.always.island",
@@ -27,27 +31,17 @@
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "description": "Hiện viên thuốc (Dynamic Island) liên tục trên màn hình và trong ảnh chụp màn hình, không chạy tác vụ nền.",
-      "file": "package/always-island.v1.2.0.json",
-      "compatibility": {
-        "devices": "All iPhone",
-        "ios": "15.0 - 99.0"
-      }
+      "file": "package/always-island.v1.2.0.json"
     },
     {
       "id": "com.memories.split.island",
       "name": "Split Island",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "description": "Xóa lớp nền đen phần mềm nối giữa Face ID và camera trước để tách Dynamic Island thành 2 mảnh phần cứng thật, vẫn giữ nguyên tác vụ.",
-      "file": "package/split-island.v1.2.0.json",
-      "compatibility": {
-        "devices": "All iPhone",
-        "ios": "15.0 - 99.0"
-      }
+      "file": "package/split-island.v1.2.1.json"
     }
   ]
 }
