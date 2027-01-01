@@ -2,27 +2,46 @@
   "name": "Memories🇨🇳",
   "author": "Memories🇨🇳",
   "maintainer": "Memories🇨🇳",
-  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/
-
-Lỗi ở **v2.3.0** là do dùng nhầm cú pháp Frida (`ObjC.classes.*`) trong khi **jinsb 2.1.2** không có biến global `ObjC` (và cũng không có `setInterval` như log bản **v2.2.1** đã báo).
-
-Bản **v2.3.1** quay lại dùng `cls('ClassName')` của `jinsb` và thay `setInterval` bằng `NSTimer`, kèm `log(...)` để theo dõi từng bước.
-
-### 1. File `package/privacy-tilt.v2.3.1.json`
-
-```json
-{
-  "id": "com.memories.privacy.tilt",
-  "name": "Privacy Tilt — S25 Style",
-  "version": "2.3.1",
-  "author": "Memories🇨🇳",
-  "maintainer": "Memories🇨🇳",
-  "section": "Tweaks",
   "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
-  "description": "Hiệu ứng tối màn hình chống nhìn trộm khi nghiêng máy (giống Galaxy S25 Privacy Display). Tự động bỏ qua khi xoay ngang.",
-  "compatibility": {
-    "devices": "All iPhone",
-    "ios": "15.0 - 99.0"
-  },
-  "js": "(function() {\n  var TAG = '[JS com.memories.privacy.tilt] ';\n  function say(m) { try { log(TAG + m); } catch (e) {} }\n\n  var MIN_TILT = 0.14;\n  var MAX_TILT = 0.42;\n  var LANDSCAPE_CUTOFF = 0.85;\n  var MAX_ALPHA = 0.90;\n  var SMOOTH = 0.25;\n  var INTERVAL = 0.05;\n\n  var overlay = null;\n  var timer = null;\n  var cmManager = null;\n  var bksAccel = null;\n  var filteredX = 0;\n  var currentAlpha = 0;\n\n  function getClass(name) {\n    try {\n      var c = cls(name);\n      if (c) return c;\n    } catch (e) {}\n    return null;\n  }\n\n  function getActiveScene() {\n    try {\n      var UIApp = getClass('UIApplication');\n      if (!UIApp) return null;\n      var app = UIApp.sharedApplication();\n      if (!app) return null;\n      var scenes = app.connectedScenes();\n      if (scenes) {\n        var arr = scenes.allObjects();\n        if (arr) {\n          var n = arr.count();\n          for (var i = 0; i < n; i++) {\n            var sc = arr.objectAtIndex_(i);\n            if (!sc) continue;\n            var state = sc.activationState();\n            if (state === 0 || state === 1) {\n              var wins = sc.windows();\n              if (wins && wins.count() > 0) {\n                return sc;\n              }\n            }\n          }\n        }\n      }\n    } catch (e) {\n      say('scene err: ' + e);\n    }\n    return null;\n  }\n\n  function ensureOverlay() {\n    if (overlay) return overlay;\n    try {\n      var UIWindow = getClass('UIWindow');\n      var UIColor = getClass('UIColor');\n      var UIScreen = getClass('UIScreen');\n      if (!UIWindow || !UIColor) {\n        say('UIWindow/UIColor missing');\n        return null;\n      }\n      var scene = getActiveScene();\n      var w = null;\n      if (scene) {\n        w = UIWindow.alloc().initWithWindowScene_(scene);\n      } else if (UIScreen) {\n        w = UIWindow.alloc().initWithFrame_(UIScreen.mainScreen().bounds());\n      }\n      if (!w) return null;\n      w.setWindowLevel_(10000000.0);\n      w.setBackgroundColor_(UIColor.blackColor());\n      w.setUserInteractionEnabled_(false);\n      w.setAlpha_(0.0);\n      w.setHidden_(false);\n      overlay = w;\n      say('overlay created');\n    } catch (e) {\n      say('overlay err: ' + e);\n    }\n    return overlay;\n  }\n\n  function applyTilt(rawX) {\n    if (typeof rawX !== 'number' || isNaN(rawX)) return;\n    filteredX = filteredX + SMOOTH * (rawX - filteredX);\n    var ax = Math.abs(filteredX);\n    var target = 0;\n    if (ax < LANDSCAPE_CUTOFF && ax > MIN_TILT) {\n      var t = (ax - MIN_TILT) / (MAX_TILT - MIN_TILT);\n      if (t > 1) t = 1;\n      if (t < 0) t = 0;\n      target = t * MAX_ALPHA;\n    }\n    if (Math.abs(target - currentAlpha) < 0.005) return;\n    currentAlpha = target;\n    var ov = ensureOverlay();\n    if (ov) {\n      try {\n        ov.setAlpha_(currentAlpha);\n      } catch (e) {}\n    }\n  }\n\n  function loadCoreMotion() {\n    try {\n      var NSBundle = getClass('NSBundle');\n      if (!NSBundle) return false;\n      var b = NSBundle.bundleWithPath_('/System/Library/Frameworks/CoreMotion.framework');\n      if (b && !b.isLoaded()) {\n        b.load();\n      }\n      return !!getClass('CMMotionManager');\n    } catch (e) {\n      say('CoreMotion load err: ' + e);\n      return false;\n    }\n  }\n\n  function startTimer(tickFn) {\n    try {\n      var NSTimer = getClass('NSTimer');\n      if (!NSTimer) {\n        say('NSTimer unavailable');\n        return false;\n      }\n      timer = NSTimer.scheduledTimerWithTimeInterval_repeats_block_(INTERVAL, true, tickFn);\n      say('NSTimer started');\n      return true;\n    } catch (e) {\n      say('NSTimer err: ' + e);\n      return false;\n    }\n  }\n\n  function start() {\n    say('v2.3.1 starting');\n    ensureOverlay();\n\n    if (loadCoreMotion()) {\n      try {\n        var CMMotionManager = getClass('CMMotionManager');\n        cmManager = CMMotionManager.alloc().init();\n        if (cmManager && cmManager.isAccelerometerAvailable()) {\n          cmManager.setAccelerometerUpdateInterval_(INTERVAL);\n          cmManager.startAccelerometerUpdates();\n          say('using CoreMotion CMMotionManager');\n          if (startTimer(function() {\n            try {\n              var data = cmManager.accelerometerData();\n              if (data) {\n                var acc = data.acceleration();\n                if (acc && typeof acc.x === 'number') {\n                  applyTilt(acc.x);\n                }\n              }\n            } catch (e) {}\n          })) {\n            return;\n          }\n        }\n      } catch (e) {\n        say('CoreMotion err: ' + e);\n      }\n    }\n\n    try {\n      var BKS = getClass('BKSAccelerometer');\n      if (BKS) {\n        bksAccel = BKS.alloc().init();\n        if (bksAccel) {\n          bksAccel.setUpdateInterval_(INTERVAL);\n          bksAccel.setAccelerometerEventsEnabled_(true);\n          say('using BKSAccelerometer');\n          if (startTimer(function() {\n            try {\n              if (typeof bksAccel.x === 'function') {\n                applyTilt(bksAccel.x());\n              }\n            } catch (e) {}\n          })) {\n            return;\n          }\n        }\n      }\n    } catch (e) {\n      say('BKS err: ' + e);\n    }\n\n    say('no accelerometer source in SpringBoard');\n  }\n\n  try {\n    start();\n  } catch (e) {\n    say('start: ' + e);\n  }\n})();"
+  "packages": [
+    {
+      "id": "com.memories.cc.ios18",
+      "name": "CC Studio — iOS 18",
+      "version": "6.0.0",
+      "author": "Memories🇨🇳",
+      "section": "Control Center",
+      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg)",
+      "file": "package/cc-ios18.v6.0.0.json",
+      "compatibility": {
+        "devices": "All iPhone",
+        "ios": "15.0 - 99.0"
+      }
+    },
+    {
+      "id": "com.memories.cc.liquidglass",
+      "name": "CC Studio — Liquid Glass",
+      "version": "1.0.2",
+      "author": "Memories🇨🇳",
+      "section": "Control Center",
+      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+      "file": "package/cc-studio-pro.v1.0.2.json",
+      "compatibility": {
+        "devices": "All iPhone",
+        "ios": "15.0 - 99.0"
+      }
+    },
+    {
+      "id": "com.memories.privacy.tilt",
+      "name": "Privacy Tilt — S25 Style",
+      "version": "2.3.1",
+      "author": "Memories🇨🇳",
+      "section": "Tweaks",
+      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+      "file": "package/privacy-tilt.v2.3.1.json",
+      "compatibility": {
+        "devices": "All iPhone",
+        "ios": "15.0 - 99.0"
+      }
+    }
+  ]
 }
