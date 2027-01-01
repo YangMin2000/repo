@@ -30,10 +30,10 @@
     {
       "id": "com.memories.split.island.pro",
       "name": "Split Island Pro",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/split-island-pro.v1.0.3.json"
+      "file": "package/split-island-pro.v1.0.4.json"
     }
   ]
 }
