@@ -8,7 +8,7 @@
       "version": "1.2.0",
       "author": "Memories🇨🇳",
       "description": "Luôn hiển thị viên thuốc Dynamic Island màu đen ngay cả khi không có hoạt động và khi chụp màn hình.",
-      "url": "https://raw.githubusercontent.com/<USER>/<REPO>/main/com.memories.always.island/main.js",
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/com.memories.always.island/main.js",
       "sha256": ""
     },
     {
@@ -17,7 +17,7 @@
       "version": "2.9.0",
       "author": "Memories🇨🇳",
       "description": "Làm mờ/che màn hình bảo vệ quyền riêng tư khi nghiêng máy.",
-      "url": "https://raw.githubusercontent.com/<USER>/<REPO>/main/com.memories.privacy.tilt/main.js",
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/com.memories.privacy.tilt/main.js",
       "sha256": ""
     }
   ]
