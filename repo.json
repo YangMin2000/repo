@@ -38,4 +38,16 @@
       "id": "com.memories.split.island",
       "name": "Split Island",
       "version": "1.2.0",
-      "author
+      "author": "Memories🇨🇳",
+      "maintainer": "Memories🇨🇳",
+      "section": "Tweaks",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "description": "Xóa lớp nền đen phần mềm nối giữa Face ID và camera trước để tách Dynamic Island thành 2 mảnh phần cứng thật, vẫn giữ nguyên tác vụ.",
+      "file": "package/split-island.v1.2.0.json",
+      "compatibility": {
+        "devices": "All iPhone",
+        "ios": "15.0 - 99.0"
+      }
+    }
+  ]
+}
