@@ -1,0 +1,59 @@
+{
+  "id": "com.memories.split.island",
+  "name": "Split Island",
+  "version": "1.1.0",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Tách Dynamic Island thành 2 mảnh (viên thuốc nhỏ + chấm tròn) và xóa nền đen khi có tác vụ, hoạt động vẫn chạy bình thường.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "clearBg",
+      "title": "Xóa nền đen Dynamic Island gốc",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "leftW",
+      "title": "Chiều rộng mảnh trái (pt)",
+      "kind": "slider",
+      "min": 40,
+      "max": 90,
+      "step": 1,
+      "default": 64
+    },
+    {
+      "key": "size",
+      "title": "Chiều cao / đường kính (pt)",
+      "kind": "slider",
+      "min": 24,
+      "max": 44,
+      "step": 1,
+      "default": 34
+    },
+    {
+      "key": "gap",
+      "title": "Khoảng cách giữa 2 mảnh (pt)",
+      "kind": "slider",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "key": "offsetY",
+      "title": "Khoảng cách từ đỉnh (pt)",
+      "kind": "slider",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 12
+    }
+  ],
+  "script": "// Split Island · 1.1.0\nvar on = true;\nvar TAG_LEFT = 20270501;\nvar TAG_RIGHT = 20270502;\nvar pillWin = null;\nvar leftView = null;\nvar rightView = null;\n\nfunction safe(f) { try { return f(); } catch (e) { log(\"[SplitIsland] \" + String(e)); return null; } }\nfunction num(k, d) { var v = Number(pref(k)); return isNaN(v) ? d : v; }\nfunction P(k) { return on && !!pref(k); }\nfunction list(a) { return a || []; }\nfunction name(o) { return o ? String(o.class()) : \"\"; }\n\nfunction removeSplit() {\n  safe(function () { if (leftView) { leftView.removeFromSuperview(); leftView = null; } });\n  safe(function () { if (rightView) { rightView.removeFromSuperview(); rightView = null; } });\n  safe(function () { if (pillWin) { pillWin.setHidden_(true); pillWin = null; } });\n}\n\nfunction makeCutout(tag, x, y, w, h) {\n  var v = cls(\"UIView\").alloc().initWithFrame_([x, y, w, h]);\n  v.setTag_(tag);\n  v.setBackgroundColor_(cls(\"UIColor\").blackColor());\n  v.setUserInteractionEnabled_(false);\n  var L = v.layer();\n  L.setCornerRadius_(h / 2);\n  L.setCornerCurve_(\"continuous\");\n  L.setMasksToBounds_(true);\n  L.setZPosition_(9999);\n  return v;\n}\n\nfunction getActiveScene() {\n  var app = cls(\"UIApplication\").sharedApplication();\n  var scenes = app.connectedScenes();\n  if (!scenes) return null;\n  var arr = scenes.allObjects ? scenes.allObjects() : [];\n  var fallback = null;\n  for (var i = 0; i < arr.length; i++) {\n    var s = arr[i];\n    if (s && s.isKindOfClass_(cls(\"UIWindowScene\"))) {\n      if (s.activationState() === 0) return s;\n      if (!fallback) fallback = s;\n    }\n  }\n  return fallback;\n}\n\nfunction findTopWindow() {\n  var wins = views(\"UIWindow\") || [];\n  var best = null;\n  var bestLevel = -999999;\n  for (var i = 0; i < wins.length; i++) {\n    var w = wins[i];\n    if (!w || w === pillWin || w.isHidden()) continue;\n    var lv = w.windowLevel();\n    if (lv >= bestLevel) { bestLevel = lv; best = w; }\n  }\n  return best;\n}\n\n/* 1. Xóa nền đen Dynamic Island gốc, giữ nguyên nội dung tác vụ */\nfunction clearLayerBg(L, depth) {\n  if (!L || depth > 6) return;\n  var cn = name(L);\n  if (/Image|Label|Symbol|Glyph|Activity|Content|Text|Portal/i.test(cn)) return;\n  var d = L.delegate();\n  var dn = d ? name(d) : \"\";\n  if (/Image|Label|Symbol|Glyph|Text/i.test(dn)) return;\n  var bg = L.backgroundColor();\n  if (bg) L.setBackgroundColor_(null);\n  if (/Backdrop|Background|Curtain|Material|Keyline|Border|Shadow|CASDF|_UIMultiLayer/i.test(cn + \" \" + dn)) {\n    L.setOpacity_(0);\n  }\n  if (L.borderWidth && L.borderWidth() > 0) L.setBorderWidth_(0);\n  if (L.shadowOpacity && L.shadowOpacity() > 0) L.setShadowOpacity_(0);\n  list(L.sublayers()).forEach(function (sub) {\n    safe(function () { clearLayerBg(sub, depth + 1); });\n  });\n}\n\nfunction hideBgIvars(obj) {\n  if (!obj) return;\n  [\"containerBackgroundParent\", \"containerSubBackgroundParent\"].forEach(function (k) {\n    safe(function () {\n      var v = obj.valueForKey_(k);\n      if (v && v.setAlpha_) v.setAlpha_(0);\n    });\n  });\n}\n\nfunction cleanContainer(v) {\n  if (!v) return;\n  safe(function () {\n    v.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    hideBgIvars(v);\n    clearLayerBg(v.layer(), 0);\n  });\n}\n\nfunction stripIslandBg() {\n  if (!P(\"clearBg\")) return;\n  (views(\"SBSystemApertureContainerView\") || []).forEach(cleanContainer);\n}\n\n/* Hook đúng các class & method có thật trên iOS 27.0.1 */\nsafe(function () {\n  hook(\"SBSystemApertureContainerView\", \"layoutSubviews\", function (self, orig) {\n    orig();\n    if (P(\"clearBg\")) cleanContainer(self);\n  });\n});\n\nsafe(function () {\n  hook(\"SBSystemApertureContainerView\", \"didMoveToWindow\", function (self, orig) {\n    orig();\n    if (P(\"clearBg\")) cleanContainer(self);\n  });\n});\n\nsafe(function () {\n  hook(\"SBSystemApertureViewController\", \"viewWillAppear:\", function (self, orig, anim) {\n    orig(anim);\n    if (P(\"clearBg\")) {\n      hideBgIvars(self);\n      safe(function () { cleanContainer(self.view()); });\n    }\n  });\n});\n\n/* 2. Vẽ 2 mảnh tách rời */\nfunction ensureSplit() {\n  if (!on) { removeSplit(); return; }\n  safe(function () {\n    var screenW = cls(\"UIScreen\").mainScreen().bounds()[2] || 393;\n    var lw = num(\"leftW\", 64);\n    var h = num(\"size\", 34);\n    var gap = num(\"gap\", 14);\n    var y = num(\"offsetY\", 12);\n    var totalW = lw + gap + h;\n    var startX = (screenW - totalW) / 2;\n    var rightX = startX + lw + gap;\n\n    var host = null;\n    var scene = getActiveScene();\n    if (scene) {\n      if (!pillWin) {\n        pillWin = cls(\"UIWindow\").alloc().initWithWindowScene_(scene);\n        pillWin.setWindowLevel_(2050);\n        pillWin.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        pillWin.setUserInteractionEnabled_(false);\n        pillWin.setHidden_(false);\n      }\n      host = pillWin;\n    } else {\n      host = findTopWindow();\n    }\n    if (!host) return;\n\n    var oldL = host.viewWithTag_(TAG_LEFT);\n    if (oldL) oldL.removeFromSuperview();\n    var oldR = host.viewWithTag_(TAG_RIGHT);\n    if (oldR) oldR.removeFromSuperview();\n\n    leftView = makeCutout(TAG_LEFT, startX, y, lw, h);\n    rightView = makeCutout(TAG_RIGHT, rightX, y, h, h);\n    host.addSubview_(leftView);\n    host.addSubview_(rightView);\n  });\n}\n\nfunction tick() {\n  if (!on) return;\n  ensureSplit();\n  stripIslandBg();\n}\n\nonPrefs(function () { removeSplit(); after(0.05, tick); });\nonSwitch(function (v) { on = !!v; if (!on) removeSplit(); else after(0.05, tick); });\nafter(0.2, tick);\nevery(1.5, tick);\nlog(\"[SplitIsland] 1.1.0 ready\", device.model, device.system);\n"
+}
