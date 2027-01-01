@@ -10,7 +10,7 @@
       "author": "Memories",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/privacy-tilt.v2.9.0.json",
-      "description": "Chống nhìn trộm màn hình kiểu S25 cho iPhone."
+      "description": "Chống nhìn trộm màn hình kiểu S25 theo góc nghiêng."
     },
     {
       "id": "com.memories.always.island",
@@ -28,16 +28,16 @@
       "author": "Memories",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/split-island.v1.2.2.json",
-      "description": "Tách đôi Dynamic Island (bản ổn định)."
+      "description": "Tách đôi vùng Dynamic Island cơ bản."
     },
     {
       "id": "com.memories.split.island.pro",
       "name": "Split Island Pro",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "author": "Memories",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/split-island-pro.v1.0.9.json",
-      "description": "Ẩn sâu lớp nền trong/ngoài Dynamic Island (_SBGainMapView + SDF/Backdrop), giữ nguyên nền đen bo tròn cho tác vụ."
+      "file": "package/split-island-pro.v1.0.10.json",
+      "description": "Ẩn sâu lớp nền trong lẫn ngoài Dynamic Island, xoá viền kính và làm trong suốt thanh nối giữa."
     }
   ]
 }
