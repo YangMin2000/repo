@@ -1,27 +1,27 @@
 {
   "name": "Memories🇨🇳",
-  "description": "Custom tweaks for iOS (jinsb)",
+  "description": "CC Studio Repository — Tweak Control Center by Memories🇨🇳",
   "icon": "IMG_7337.jpeg",
   "packages": [
+    {
+      "id": "com.memories.cc.ios18",
+      "name": "CC Studio — iOS 18",
+      "version": "3.5.0",
+      "author": "Memories🇨🇳",
+      "description": "Control Center chuẩn iOS 18: bỏ hoàn toàn Liquid Glass, không viền sáng/bóng đổ, blur tối nền màn hình chính, tắt toàn bộ animation & độ nảy khi chạm icon hoặc mở Wi-Fi.",
+      "section": "Control Center",
+      "icon": "IMG_7362.jpeg",
+      "file": "package/cc-ios18.v3.5.0.json"
+    },
     {
       "id": "com.memories.cc.liquidglass",
       "name": "CC Studio — Liquid Glass",
       "version": "1.0.2",
       "author": "Memories🇨🇳",
-      "description": "Control Center hiệu ứng Liquid Glass trong suốt kèm đủ tùy chỉnh công tắc, màu sắc và thanh trượt (có khóa chống xung đột với bản iOS 18).",
+      "description": "Control Center hiệu ứng Liquid Glass trong suốt kèm đầy đủ tinh chỉnh.",
       "section": "Control Center",
       "icon": "IMG_7337.jpeg",
       "file": "package/cc-studio-pro.v1.0.2.json"
-    },
-    {
-      "id": "com.memories.cc.ios18",
-      "name": "CC Studio — iOS 18",
-      "version": "3.2.0",
-      "author": "Memories🇨🇳",
-      "description": "Control Center chuẩn iOS 18: nền màn hình chính blur tối mịn, gỡ sạch Liquid Glass từng module, nút tròn giữ màu icon gốc, tắt lò xo & nảy khi vào Wi-Fi.",
-      "section": "Control Center",
-      "icon": "IMG_7362.jpeg",
-      "file": "package/cc-ios18.v3.2.0.json"
     }
   ]
 }
