@@ -7,13 +7,13 @@
     {
       "id": "com.memories.cc.ios18",
       "name": "CC Studio — iOS 18",
-      "version": "8.2.0",
+      "version": "8.3.0",
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Control Center",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg",
-      "description": "CC phẳng kiểu iOS 18: tắt Liquid Glass, bóng, nảy, co giãn; ô vuông bo tròn; nhẹ máy.",
-      "file": "package/cc-ios18.v8.2.0.json",
+      "description": "CC phẳng kiểu iOS 18: tắt Liquid Glass, bóng, nảy, co giãn, animation; ô vuông bo tròn; nhẹ máy.",
+      "file": "package/cc-ios18.v8.3.0.json",
       "compatibility": {
         "devices": "All iPhone",
         "ios": "15.0 - 99.0"
