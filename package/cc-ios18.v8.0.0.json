@@ -1,0 +1,92 @@
+{
+  "id": "com.memories.cc.ios18",
+  "name": "CC Studio — iOS 18",
+  "version": "8.0.0",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Control Center",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg",
+  "description": "CC phẳng kiểu iOS 18: tắt Liquid Glass, bóng, nảy, co giãn; ô vuông bo tròn; nhẹ máy.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "noGlass",
+      "title": "Tắt Liquid Glass trong CC",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "systemFallback",
+      "title": "Tắt kính toàn hệ thống (cần respring)",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "noShadow",
+      "title": "Tắt đổ bóng",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noBounce",
+      "title": "Tắt nảy (lò xo)",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noStretch",
+      "title": "Tắt co giãn khi vuốt/chạm",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hz120",
+      "title": "Giữ 120 Hz khi mở CC (máy ProMotion)",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "smallShape",
+      "title": "Hình ô nhỏ",
+      "kind": "choice",
+      "options": [
+        "Vuông bo tròn",
+        "Tròn (iOS 18 gốc)"
+      ],
+      "default": "Vuông bo tròn"
+    },
+    {
+      "key": "smallRadius",
+      "title": "Bo góc ô nhỏ",
+      "kind": "slider",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "key": "radius",
+      "title": "Bo góc ô lớn",
+      "kind": "slider",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "default": 28
+    },
+    {
+      "key": "blurHome",
+      "title": "Thêm lớp mờ phía sau (tốn máy hơn)",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "probe",
+      "title": "Ghi log chẩn đoán (1 lần)",
+      "kind": "switch",
+      "default": false
+    }
+  ],
+  "script": "// CC Studio — iOS 18 · 8.0.0 · jinsb (iOS 27.0–27.2.x)\nvar on = true;\nvar SOLID = [\"UISolariumForceFallback\", \"SolariumForceFallback\"]; // tắt kính ở mức hệ thống (cần respring)\nvar TILE = \"CCUIContentModuleContentContainerView\";\nvar GLASS = cls(\"UIGlassEffect\"), GLASSBOX = cls(\"UIGlassContainerEffect\");\nvar VFX = cls(\"UIVisualEffectView\"), ROUND = cls(\"CCUIRoundButton\");\nvar saved = new Map();    // view -> hàm trả lại nguyên trạng\nvar removed = [];         // [view, interaction] đã gỡ\nvar queued = new Set(), info = new Map(), TAG = 180018, HZKEY = \"ccstudio120\";\nvar hzLayer = null, probed = false;\n\nfunction P(k) { return on && !!pref(k); }\nfunction safe(f) { try { return f(); } catch (e) { log(String(e)); return null; } }\nfunction name(o) { return String(o.class()); }\nfunction kind(o, c) { return !!(o && c && o.isKindOfClass_(c)); }\nfunction color(w, a) { return cls(\"UIColor\").colorWithWhite_alpha_(w, a); }\nfunction blur() { return cls(\"UIBlurEffect\").effectWithStyle_(11); }\nfunction list(a) { return a || []; }\n\n/* ---------- 1. Liquid Glass ---------- */\nfunction syncSystem() {\n  var d = cls(\"NSUserDefaults\").standardUserDefaults(), want = P(\"systemFallback\"), changed = false;\n  SOLID.forEach(function (k) {\n    var mine = \"CCStudio_\" + k;\n    if (want && !d.boolForKey_(k)) { d.setBool_forKey_(true, k); d.setBool_forKey_(true, mine); changed = true; }\n    else if (!want && d.boolForKey_(mine)) { d.removeObjectForKey_(k); d.removeObjectForKey_(mine); changed = true; }\n  });\n  if (changed) log(\"Đã đổi khoá Liquid Glass của hệ thống -> respring rồi bật lại tweak\");\n}\nfunction flat(view, effect) {\n  if (kind(effect, GLASSBOX)) return null;\n  if (!kind
