@@ -1,27 +1,16 @@
 {
-  "schema": "jinsb.repo.v1",
   "name": "Memories🇨🇳",
-  "subtitle": "Kho tinh chỉnh Control Center cho mọi iPhone",
-  "maintainer": "Memories🇨🇳",
-  "updatedAt": "2027-01-01T18:58:00Z",
-  "checksumAlgorithm": "SHA-256",
+  "description": "Custom tweaks for iOS (jinsb)",
   "packages": [
     {
       "id": "com.jinsb.ccstudio.ios27",
       "name": "CC Studio Glass & Color",
       "version": "1.2.1",
       "author": "Memories🇨🇳",
-      "category": "Control Center",
       "description": "Tinh chỉnh Control Center & Now Playing cho tất cả iPhone qua app jinsb: bật hiệu ứng Liquid Glass trong suốt và khử nền đen ở sóng âm nhảy theo nhạc.",
-      "targetDevice": "All iPhone",
-      "targetIOS": "All",
-      "package": "https://YangMin2000.github.io/repo/package/cc-studio-pro.json",
-      "url": "https://YangMin2000.github.io/repo/package/cc-studio-pro.json",
-      "scriptUrl": "https://YangMin2000.github.io/repo/control-center-tweak.js",
-      "sha256": "be7c514bff35aafc116058f7f45c054637b69e3f4b6162efc8af8c37537217ec",
-      "scriptSha256": "274879b8d69e2463a995f038a43ebba8a1c1f237ffcebf6efa663d60f3e367bc",
-      "size": 23815,
-      "scriptSize": 19493
+      "section": "Control Center",
+      "file": "package/cc-studio-pro.json",
+      "sha256": "be7c514bff35aafc116058f7f45c054637b69e3f4b6162efc8af8c37537217ec"
     }
   ]
 }
