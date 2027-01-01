@@ -1,24 +1,38 @@
 {
   "name": "Memories🇨🇳",
-  "description": "Repo tweak cho jinsb",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
+    {
+      "id": "com.memories.privacy.tilt",
+      "name": "Privacy Tilt — S25 Style",
+      "version": "2.9.0",
+      "author": "Memories🇨🇳",
+      "maintainer": "Memories🇨🇳",
+      "section": "Tweaks",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "description": "Nghiêng trái/phải tối màn hình kiểu S25 kèm thanh trượt chỉnh góc (10° - 30°), chống run tay, tự mở khóa 120Hz và giữ 100% cảm ứng.",
+      "file": "package/privacy-tilt.v2.9.0.json",
+      "compatibility": {
+        "devices": "All iPhone",
+        "ios": "15.0 - 99.0"
+      }
+    },
     {
       "id": "com.memories.always.island",
       "name": "Always Island",
       "version": "1.2.0",
       "author": "Memories🇨🇳",
-      "description": "Luôn hiển thị viên thuốc Dynamic Island màu đen ngay cả khi không có hoạt động và khi chụp màn hình.",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/com.memories.always.island/main.js",
-      "sha256": ""
-    },
-    {
-      "id": "com.memories.privacy.tilt",
-      "name": "Privacy Tilt",
-      "version": "2.9.0",
-      "author": "Memories🇨🇳",
-      "description": "Làm mờ/che màn hình bảo vệ quyền riêng tư khi nghiêng máy.",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/com.memories.privacy.tilt/main.js",
-      "sha256": ""
+      "maintainer": "Memories🇨🇳",
+      "section": "Tweaks",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "description": "Hiện viên thuốc (Dynamic Island) liên tục trên màn hình và trong ảnh chụp màn hình, không chạy tác vụ nền.",
+      "file": "package/always-island.v1.2.0.json",
+      "compatibility": {
+        "devices": "All iPhone",
+        "ios": "15.0 - 99.0"
+      }
     }
   ]
 }
