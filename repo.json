@@ -1,8 +1,6 @@
 {
   "name": "Memories🇨🇳",
   "author": "Memories🇨🇳",
-  "maintainer": "Memories🇨🇳",
-  "description": "Custom iOS Control Center & Privacy tweaks by Memories🇨🇳",
   "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
     {
@@ -10,42 +8,51 @@
       "name": "CC Studio — iOS 18",
       "version": "6.0.0",
       "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
       "section": "Control Center",
-      "description": "Control Center phong cách iOS 18: ô vuông bo góc tách biệt rõ từng icon, ẩn nền Dock, không nảy/bounce.",
+      "description": "Stock iOS 18 Control Center: clear rounded-square cards, dark frosted blur, hide Dock background, no bounce.",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg",
-      "compatibility": "All iPhone",
-      "min_ios": "15.0",
-      "max_ios": "99.0",
-      "file": "package/cc-ios18.v6.0.0.json"
+      "file": "package/cc-ios18.v6.0.0.json",
+      "compatibility": {
+        "device": "All iPhone",
+        "ios": {
+          "min": "15.0",
+          "max": "99.0"
+        }
+      }
     },
     {
       "id": "com.memories.cc.liquidglass",
       "name": "CC Studio — Liquid Glass",
       "version": "1.0.2",
       "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
       "section": "Control Center",
-      "description": "Control Center phong cách Liquid Glass trong suốt.",
+      "description": "Translucent Liquid Glass Control Center.",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "compatibility": "All iPhone",
-      "min_ios": "15.0",
-      "max_ios": "99.0",
-      "file": "package/cc-studio-pro.v1.0.2.json"
+      "file": "package/cc-studio-pro.v1.0.2.json",
+      "compatibility": {
+        "device": "All iPhone",
+        "ios": {
+          "min": "15.0",
+          "max": "99.0"
+        }
+      }
     },
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.2.1",
+      "version": "2.3.0",
       "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Privacy",
-      "description": "Nghiêng nhẹ máy để làm tối màn hình chống nhìn trộm. In log chi tiết bằng hàm log() gốc của jinsb.",
+      "section": "Tweaks",
+      "description": "Tilt-to-dim privacy overlay using SpringBoard UIWindow + CoreMotion handler (no setInterval).",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "compatibility": "All iPhone",
-      "min_ios": "15.0",
-      "max_ios": "99.0",
-      "file": "package/privacy-tilt.v2.2.1.json"
+      "file": "package/privacy-tilt.v2.3.0.json",
+      "compatibility": {
+        "device": "All iPhone",
+        "ios": {
+          "min": "15.0",
+          "max": "99.0"
+        }
+      }
     }
   ]
 }
