@@ -1,0 +1,23 @@
+{
+  "id": "com.memories.split.island",
+  "name": "Split Island",
+  "version": "1.2.2",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Ẩn nền đen nối liền giữa cảm biến Face ID và camera trước để tách đôi Dynamic Island (hiện phần cứng gốc), tác vụ vẫn chạy bình thường.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "clearBg",
+      "title": "Xóa nền đen nối liền Dynamic Island",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "// Split Island · 1.2.2\nvar on = true;\nvar lastVC = null;\n\nfunction safe(f) { try { return f(); } catch (e) { log(\"[SplitIsland] \" + String(e)); return null; } }\nfunction P(k) { return on && !!pref(k); }\nfunction name(o) { return o ? String(o.class()) : \"\"; }\n\nfunction findVCFromView(v) {\n  var cur = v;\n  var target = cls(\"SBSystemApertureViewController\");\n  for (var i = 0; i < 12 && cur; i++) {\n    if (target && cur.isKindOfClass_(target)) return cur;\n    cur = safe(function () { return cur.nextResponder(); });\n  }\n  return null;\n}\n\nfunction findIslandVC() {\n  if (lastVC) return lastVC;\n  var containers = views(\"SBSystemApertureContainerView\") || [];\n  for (var i = 0; i < containers.length; i++) {\n    var vc = findVCFromView(containers[i]);\n    if (vc) { lastVC = vc; return vc; }\n    var w = safe(function () { return containers[i].window(); });\n    if (w) {\n      var rvc = safe(function () { return w.rootViewController(); });\n      if (rvc && rvc.isKindOfClass_(cls(\"SBSystemApertureViewController\"))) {\n        lastVC = rvc;\n        return rvc;\n      }\n    }\n  }\n  return null;\n}\n\nfunction hideVCBg(vc) {\n  if (!vc || !P(\"clearBg\")) return;\n  [\"containerBackgroundParent\", \"containerSubBackgroundParent\"].forEach(function (k) {\n    safe(function () {\n      var obj = vc.valueForKey_(k);\n      if (obj) {\n        obj.setAlpha_(0);\n        obj.setHidden_(true);\n      }\n    });\n  });\n}\n\nfunction hideBackdropOnly(L, depth) {\n  if (!L || depth > 6) return;\n  var cn = name(L);\n  if (/CASDF|_UIMultiLayer|Portal|Text|Label|Image|Glyph|Symbol/i.test(cn)) return;\n  if (cn.indexOf(\"CABackdropLayer\") !== -1) {\n    safe(function () { L.setOpacity_(0); });\n    return;\n  }\n  var subs = safe(function () { return L.sublayers(); }) || [];\n  for (var i = 0; i < subs.length; i++) {\n    hideBackdropOnly(subs[i], depth + 1);\n  }\n}\n\nfunction cleanAll() {\n  if (!P(\"clearBg\")) return;\n  var vc = findIslandVC();\n  if (vc) {\n    hideVCBg(vc);\n  }\n  var containers = views(\"SBSystemApertureContainerView\") || [];\n  for (var i = 0; i < containers.length; i++) {\n    safe(function () {\n      containers[i].setBackgroundColor_(cls(\"UIColor\").clearColor());\n      hideBackdropOnly(containers[i].layer(), 0);\n    });\n  }\n}\n\nhook(\"SBSystemApertureViewController\", \"viewWillAppear:\", function (orig, self, anim) {\n  orig(self, anim);\n  lastVC = self;\n  hideVCBg(self);\n});\n\nevery(2.5, cleanAll);\nsetTimeout(cleanAll, 800);\nlog(\"[SplitIsland] 1.2.2 ready\");\n"
+}
