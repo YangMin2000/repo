@@ -1,0 +1,34 @@
+{
+  "id": "com.yangmin2000.liquidglassdynamic",
+  "name": "Liquid Glass Dynamic",
+  "version": "2.7",
+  "author": "YangMin2000",
+  "description": "Xóa sạch 100% nền đen Dynamic Island và nền quanh sóng âm, tạo hiệu ứng kính mờ Liquid Glass siêu mượt kèm tùy chỉnh trực tiếp.",
+  "category": "Tweaks",
+  "prefs": [
+    {
+      "key": "blurAlpha",
+      "type": "slider",
+      "title": "Độ sáng lớp kính",
+      "min": 0.0,
+      "max": 0.3,
+      "default": 0.06
+    },
+    {
+      "key": "borderAlpha",
+      "type": "slider",
+      "title": "Độ sáng viền Liquid Glass",
+      "min": 0.0,
+      "max": 0.8,
+      "default": 0.32
+    },
+    {
+      "key": "borderWidth",
+      "type": "slider",
+      "title": "Độ dày viền",
+      "min": 0.0,
+      "max": 1.5,
+      "default": 0.7
+    }
+  ],
+  "script": "const UIColor = cls('UIColor');\nconst UIBlurEffect = cls('UIBlurEffect');\nconst UIVisualEffectView = cls('UIVisualEffectView');\nconst GLASS_TAG = 270199;\nlet enabled = true;\n\nfunction getBlurAlpha() {\n  const v = pref('blurAlpha');\n  return (typeof v === 'number') ? v : 0.06;\n}\n\nfunction getBorderAlpha() {\n  const v = pref('borderAlpha');\n  return (typeof v === 'number') ? v : 0.32;\n}\n\nfunction getBorderWidth() {\n  const v = pref('borderWidth');\n  return (typeof v === 'number') ? v : 0.7;\n}\n\nfunction clearViewOnly(v) {\n  if (!v) return;\n  try {\n    v.setBackgroundColor_(UIColor.clearColor());\n    const layer = v.layer();\n    if (layer) {\n      layer.setBackgroundColor_(UIColor.clearColor().CGColor());\n      layer.setShadowOpacity_(0);\n      layer.setBorderWidth_(0);\n    }\n    v.setOpaque_(false);\n  } catch (e) {}\n}\n\nfunction stripLayersDeep(layer, depth) {\n  if (!layer || depth > 7) return;\n  try {\n    const clsName = String(layer.class());\n    if (clsName.includes('Backdrop') || clsName.includes('Tint') || clsName.includes('Shadow')) {\n      layer.setOpacity_(0);\n    }\n    layer.setBackgroundColor_(UIColor.clearColor().CGColor());\n    layer.setShadowOpacity_(0);\n\n    if (clsName.includes('CAShapeLayer')) {\n      const fColor = layer.fillColor();\n      if (fColor) {\n        const str = String(fColor);\n        if (str.includes('0 0 0') || str.includes('0, 0, 0') || str.includes('gray')) {\n          layer.setFillColor_(UIColor.clearColor().CGColor());\n        }\n      }\n      const sColor = layer.strokeColor();\n      if (sColor) {\n        const sStr = String(sColor);\n        if (sStr.includes('0 0 0') || sStr.includes('0, 0, 0') || sStr.includes('gray')) {\n          layer.setStrokeColor_(UIColor.clearColor().CGColor());\n        }\n      }\n    }\n\n    const subs = layer.sublayers();\n    if (subs) {\n      const count = subs.count();\n      for (let i = 0; i < count; i++) {\n        stripLayersDeep(subs.objectAtIndex_(i), depth + 1);\n      }\n    }\n  } catch (e) {}\n}\n\nfunction cleanWaveformZone(waveView) {\n  if (!waveView || !enabled) return;\n  clearViewOnly(waveView);\n  stripLayersDeep(waveView.layer(), 0);\n\n  try {\n    const subs = waveView.subviews();\n    if (subs) {\n      const count = subs.count();\n      for (let i = 0; i < count; i++) {\n        const s = subs.objectAtIndex_(i);\n        const sName = String(s.class());\n        clearViewOnly(s);\n        if (sName.includes('Background') || sName.includes('Backdrop') || sName.includes('Platter') || sName.includes('Material') || sName.includes('Curtain')) {\n          s.setAlpha_(0);\n        }\n      }\n    }\n  } catch (e) {}\n\n  try {\n    let parent = waveView.superview();\n    for (let step = 0; step < 6 && parent; step++) {\n      const pName = String(parent.class());\n      if (pName.includes('SBSystemApertureContainerView')) break;\n      clearViewOnly(parent);\n      stripLayersDeep(parent.layer(), 0);\n\n      const siblings = parent.subviews();\n      if (siblings) {\n        const sCount = siblings.count();\n        for (let j = 0; j < sCount; j++) {\n          const sib = siblings.objectAtIndex_(j);\n          const sibName = String(sib.class());\n          if (sibName.includes('Background') || sibName.includes('Backdrop') || sibName.includes('Platter') || sibName.includes('Material') || sibName.includes('Curtain') || sibName.includes('Shadow')) {\n            clearViewOnly(sib);\n            sib.setAlpha_(0);\n          }\n        }\n      }\n      parent = parent.superview();\n    }\n  } catch (e) {}\n}\n\nfunction cleanBlackLayers(root) {\n  if (!root || !enabled) return;\n  try {\n    if (root.tag() === GLASS_TAG) return;\n  } catch (e) {}\n\n  clearViewOnly(root);\n  stripLayersDeep(root.layer(), 0);\n\n  const bgKeys = ['_backgroundView', '_curtainView', '_backdropView', '_darkeningView', '_keylineView', '_shadowView', '_platterView', '_containerView'];\n  for (const key of bgKeys) {\n    try {\n      const obj = root.valueForKey_(key);\n      if (obj) {\n        clearViewOnly(obj);\n        if (key !== '_containerView') {\n          if (obj.setAlpha_) obj.setAlpha_(0);\n          if (obj.setOpacity_) obj.setOpacity_(0);\n        }\
