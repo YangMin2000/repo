@@ -1,0 +1,56 @@
+{
+  "id": "com.memories.cc.ios18",
+  "name": "CC Studio — iOS 18",
+  "version": "7.0.0",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Control Center",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg",
+  "description": "CC phẳng kiểu iOS 18: bỏ Liquid Glass, bóng và độ nảy; icon lẻ bo tròn.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "noGlass",
+      "title": "Tắt Liquid Glass",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noShadow",
+      "title": "Tắt đổ bóng",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noBounce",
+      "title": "Tắt nảy (lò xo)",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noStretch",
+      "title": "Tắt co giãn khi vuốt/chạm",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "blurHome",
+      "title": "Làm mờ màn hình phía sau",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "radius",
+      "title": "Bo góc ô lớn",
+      "kind": "slider",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "default": 28
+    }
+  ],
+  "script": "// CC Studio — iOS 18 · 7.0.0 · jinsb (iOS 27.0–27.2.x)\nvar on = true, pending = false, TAG = 180018;\nvar saved = new Map(); // hash -> trạng thái gốc của ô\nvar SPRING = cls(\"CASpringAnimation\");\nvar GLASS = cls(\"UIGlassEffect\"), GLASSBOX = cls(\"UIGlassContainerEffect\");\n\nfunction P(k) { return on && !!pref(k); }\nfunction safe(f) { try { return f(); } catch (e) { log(String(e)); return null; } }\nfunction kind(o, c) { return !!(o && c && o.isKindOfClass_(c)); }\nfunction blur() { return cls(\"UIBlurEffect\").effectWithStyle_(11); } // ultra thin, tối\n\n/* 1. Liquid Glass -> blur phẳng, giữ màu bật/tắt */\nfunction flat(view, effect) {\n  if (kind(effect, GLASSBOX)) return null;\n  if (!kind(effect, GLASS)) return effect;\n  var tint = effect.tintColor();\n  if (tint) view.contentView().setBackgroundColor_(tint);\n  return blur();\n}\nhook(\"UIVisualEffectView\", \"setEffect:\", function (self, orig, effect) {\n  var e = effect;\n  if (P(\"noGlass\")) safe(function () { e = flat(self, effect); });\n  orig(e);\n});\n\n/* 2. Tắt nảy: lò xo tắt dần tới hạn */\nhook(\"CALayer\", \"addAnimation:forKey:\", function (self, orig, anim, key) {\n  var a = anim;\n  if (P(\"noBounce\") && kind(anim, SPRING)) safe(function () {\n    var c = anim.copy();\n    c.setDamping_(2 * Math.sqrt(c.stiffness() * c.mass()));\n    c.setInitialVelocity_(0);\n    a = c;\n  });\n  orig(a, key);\n});\nhook(\"SBFFluidBehaviorSettings\", \"dampingRatio\", function (self, orig) {\n  var r = orig();\n  return P(\"noBounce\") ? Math.max(1, r) : r;\n});\n\n/* 3. Chặn co giãn ô CC (chi phí gần bằng 0) */\nvar TILES = [\"CCUIContentModuleContainerView\", \"CCUIContentModuleContentContainerView\"];\nTILES.forEach(function (n) {\n  views(n).forEach(function (v) { v.setTransform_([1, 0, 0, 1, 0, 0]); });\n});\nvar stretch = TILES.map(function (n) { return always(n, \"setTransform:\", 0); });\nfunction syncStretch() { stretch.forEach(function (turn) { turn(P(\"noStretch\")); }); }\n\n/* 4. Ô phẳng, icon lẻ tròn */\nfunction restore(s) {\n  s.v.setBackgroundColor_(s.bg);\n  s.v.layer().setCornerRadius_(s.r);\n  s.v.layer().setMasksToBounds_(s.clip);\n}\nfunction styleTile(v) {\n  var b = v.bounds(), w = b[2], h = b[3], id = v.hash();\n  if (!w || !h) return;\n  if (w > 300 || h > 320) { // đang mở rộng: trả về gốc\n    if (saved.has(id)) { restore(saved.get(id)); saved.delete(id); }\n    return;\n  }\n  var L = v.layer();\n  if (!saved.has(id)) saved.set(id, { v: v, bg: v.backgroundColor(), r: L.cornerRadius(), clip: L.masksToBounds() });\n  var single = Math.abs(w - h) < 4 && w < 100, tall = h > w * 1.5;\n  L.setCornerRadius_(single || tall ? w / 2 : Math.min(Number(pref(\"radius\")), h / 2));\n  L.setCornerCurve_(single ? \"circular\" : \"continuous\");\n  L.setMasksToBounds_(true); // cắt luôn ô vuông đen phía sau icon\n  v.setBackgroundColor_(cls(\"UIColor\").colorWithWhite_alpha_(0.12, 0.55));\n}\n\n/* 5. Gỡ bóng, viền kính, filter glass */\nfunction isGlass(f) { return /glass/i.test(String(f.name())); }\nfunction clean(v, depth) {\n  var L = v.layer();\n  if (P(\"noShadow\") && L.shadowOpacity() > 0) L.setShadowOpacity_(0);\n  if (P(\"noGlass\")) {\n    if (/BlurPocket|Specular|GlassHighlight/.test(String(v.class()))) v.setHidden_(true);\n    L.setBorderWidth_(0);\n    var fs = L.filters();\n    if (fs && fs.some(isGlass)) L.setFilters_(fs.filter(function (f) { return !isGlass(f); }));\n    if (kind(v, cls(\"UIVisualEffectView\"))) {\n      var e = v.effect();\n      if (kind(e, GLASS) || kind(e, GLASSBOX)) v.setEffect_(flat(v, e));\n    }\n  }\n  if (depth < 8) v.subviews().forEach(function (s) { clean(s, depth + 1); });\n}\n\n/* 6. Nền mờ phía sau CC */\nfunction backdrop() {\n  views(\"CCUIOverlayBackgroundView\").forEach(function (v) {\n    var old = v.viewWithTag_(TAG);\n    if (!P(\"blurHome\")) { if (old) old.removeFromSuperview(); return; }\n    if (old) return;\n    var bg = cls(\"UIVisualEffectView\").alloc().initWithEffect_(blur());\n    bg.setTag_(TAG);\n    bg.setFrame_(v.bounds());\n    bg.setAutoresizingMask_(18);\n    bg.setUserInteractionEnabled_(false);\n    v.insertSubview_atIndex_(bg, 0);\n  });\n}\n\nfunction shown(v) { var w = v.window(); return !!w && !w.isHidden(); }\nfunction apply() {\n  if (!on) return;\n  var tiles = views(\"CCUIContentModuleContentContainerView\").filter(shown);\n  if (!tiles.length) return;\n  safe(backdrop);\n  tiles.forEach(function (v) { safe(function () { styleTile(v); clean(v, 0); }); });\n}\nfunction schedule() {\n  if (pending || !on) return;\n  pending = true;\n  after(0.05, function () { pending = false; apply(); });\n}\nhook(\"CCUIContentModuleContentContainerView\", \"layoutSubviews\", function (self, orig) {\n  orig();\n  schedule();\n});\nfunction reset() {\n  saved.forEach(function (s) { safe(function () { restore(s); }); });\n  saved.clear();\n}\nonPrefs(function () { reset(); syncStretch(); safe(backdrop); apply(); });\nonSwitch(function (v) { on = !!v; reset(); syncStretch(); safe(backdrop); apply(); });\nsyncStretch();\nevery(1.5, apply);\nschedule();\nlog(\"CC Studio iOS 18 7.0.0\", device.model, device.system);"
+}
