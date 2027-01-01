@@ -33,11 +33,11 @@
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.3.2",
+      "version": "2.3.3",
       "author": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/privacy-tilt.v2.3.2.json",
+      "file": "package/privacy-tilt.v2.3.3.json",
       "compatibility": {
         "devices": "All iPhone",
         "ios": "15.0 - 99.0"
