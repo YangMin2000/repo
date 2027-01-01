@@ -6,12 +6,12 @@
     {
       "id": "com.memories.cc.ios18",
       "name": "CC Studio — iOS 18",
-      "version": "4.1.0",
+      "version": "5.0.2",
       "author": "Memories🇨🇳",
-      "description": "Chuẩn hóa 100% class/selector cho SpringBoard iOS 27.0.1: icon vuông bo góc (squircle) continuous, tắt chuyên sâu animation/độ nảy (CALayer + SBFFluidBehaviorSettings), xóa kính/viền sáng/bóng đổ, blur tối nền và giữ vạch sáng thanh trượt.",
+      "description": "Bản ổn định chuẩn iOS 18: nền blur tối mịn che màn hình chính, xóa viền sáng/bóng đổ an toàn, tắt độ nảy spring (CALayer + SBFFluidBehaviorSettings), ẩn nền khung Dock (giữ icon nổi), giữ vạch sáng thanh trượt và 3 icon cạnh phải trong suốt.",
       "section": "Control Center",
       "icon": "IMG_7362.jpeg",
-      "file": "package/cc-ios18.v4.1.0.json"
+      "file": "package/cc-ios18.v5.0.2.json"
     },
     {
       "id": "com.memories.cc.liquidglass",
