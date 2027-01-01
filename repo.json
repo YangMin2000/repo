@@ -36,16 +36,16 @@
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Privacy",
-      "description": "Nghiêng nhẹ máy để làm tối màn hình chống nhìn trộm. Tự động thử nạp CoreMotion hoặc chuyển sang BKSAccelerometer trong SpringBoard.",
+      "description": "Nghiêng nhẹ máy để làm tối màn hình chống nhìn trộm. In log chi tiết bằng hàm log() gốc của jinsb.",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "compatibility": "All iPhone",
       "min_ios": "15.0",
       "max_ios": "99.0",
-      "file": "package/privacy-tilt.v2.2.0.json"
+      "file": "package/privacy-tilt.v2.2.1.json"
     }
   ]
 }
