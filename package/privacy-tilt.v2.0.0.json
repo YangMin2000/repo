@@ -1,0 +1,26 @@
+{
+  "schema": "jinsb.package.v1",
+  "id": "com.memories.privacy.tilt",
+  "name": "Privacy Tilt — S25 Style",
+  "version": "2.0.0",
+  "author": "Memories🇨🇳",
+  "category": "Privacy",
+  "description": "Chế độ Privacy Display chuyên sâu bằng cảm biến gia tốc CoreMotion: độ tối tăng mượt theo góc nghiêng trái/phải, có lọc rung tay (low-pass filter), tự mở sáng lại khi trả về thẳng hoặc khi xoay ngang xem phim/chơi game, giới hạn tối đa 90% chống kẹt đen màn hình và không chặn cảm ứng.",
+  "compatibility": {
+    "devices": [
+      "All iPhone"
+    ],
+    "iosMin": "15.0",
+    "iosMax": "99.0",
+    "runtime": "jinsb-js-bridge"
+  },
+  "features": [
+    "Mờ dần theo góc nghiêng thực tế (0.14 đến 0.42)",
+    "Bộ lọc low-pass chống nhấp nháy do rung tay",
+    "Tự tắt khi xoay ngang máy (|x| >= 0.85) để xem phim/chơi game",
+    "Giới hạn độ tối tối đa 90% và tự hồi phục về 0% nếu cảm biến lỗi",
+    "Không chặn thao tác chạm/vuốt (userInteractionEnabled = false)"
+  ],
+  "changelog": "v2.0.0: Chuyển sang làm tối tuyến tính theo góc nghiêng, thêm lọc rung tay low-pass, chế độ tự tắt khi xoay ngang và cơ chế tự hồi phục chống kẹt đen.",
+  "script": "(function(){\n'use strict';\nvar G = (typeof globalThis !== 'undefined') ? globalThis : this;\nif (G.__PRIVACY_TILT_V2_ACTIVE) return;\nG.__PRIVACY_TILT_V2_ACTIVE = true;\n\nvar TILT_START = 0.14;\nvar TILT_FULL = 0.42;\nvar LANDSCAPE_CUTOFF = 0.85;\nvar MAX_ALPHA = 0.90;\nvar SMOOTH = 0.35;\nvar UPDATE_SEC = 0.06;\n\nvar OVERLAY = null;\nvar CURRENT_ALPHA = 0.0;\nvar SMOOTH_X = 0.0;\nvar MOTION = null;\n\nfunction ensureOverlay(){\n  if (OVERLAY) return OVERLAY;\n  try {\n    var UIWindow = ObjC.classes.UIWindow;\n    var UIScreen = ObjC.classes.UIScreen;\n    var bounds = UIScreen.mainScreen().bounds();\n    var win = UIWindow.alloc().initWithFrame_(bounds);\n    win.setWindowLevel_(10000000);\n    win.setBackgroundColor_(ObjC.classes.UIColor.blackColor());\n    win.setUserInteractionEnabled_(false);\n    win.setOpaque_(false);\n    win.setAlpha_(0.0);\n    win.setHidden_(false);\n    OVERLAY = win;\n  } catch(e){}\n  return OVERLAY;\n}\n\nfunction setAlpha(a){\n  if (isNaN(a) || a < 0) a = 0;\n  if (a > MAX_ALPHA) a = MAX_ALPHA;\n  if (Math.abs(a - CURRENT_ALPHA) < 0.015) return;\n  CURRENT_ALPHA = a;\n  var w = ensureOverlay();\n  if (!w) return;\n  try { w.setAlpha_(a); } catch(e){}\n}\n\nfunction computeAlpha(ax){\n  if (ax >= LANDSCAPE_CUTOFF) return 0.0;\n  if (ax <= TILT_START) return 0.0;\n  if (ax >= TILT_FULL) return MAX_ALPHA;\n  var ratio = (ax - TILT_START) / (TILT_FULL - TILT_START);\n  return ratio * ratio * MAX_ALPHA;\n}\n\nfunction startMotion(){\n  try {\n    var CMMotionManager = ObjC.classes.CMMotionManager;\n    if (!CMMotionManager) return;\n    MOTION = CMMotionManager.alloc().init();\n    if (!MOTION.isAccelerometerAvailable()) return;\n    MOTION.setAccelerometerUpdateInterval_(UPDATE_SEC);\n    var queue = ObjC.classes.NSOperationQueue.mainQueue();\n    MOTION.startAccelerometerUpdatesToQueue_withHandler_(queue, function(data, err){\n      if (err || !data) {\n        setAlpha(0.0);\n        return;\n      }\n      try {\n        var acc = data.acceleration();\n        var rawX = Math.abs(acc.x);\n        SMOOTH_X = SMOOTH_X * (1.0 - SMOOTH) + rawX * SMOOTH;\n        setAlpha(computeAlpha(SMOOTH_X));\n      } catch(e){\n        setAlpha(0.0);\n      }\n    });\n  } catch(e){\n    setAlpha(0.0);\n  }\n}\n\nstartMotion();\n})();"
+}
