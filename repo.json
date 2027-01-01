@@ -1,23 +1,23 @@
 {
   "name": "Memories Repo",
   "maintainer": "Memories",
-  "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
       "version": "2.9.0",
       "author": "Memories",
-      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/privacy-tilt.v2.9.0.json",
-      "description": "Chống nhìn trộm màn hình kiểu Galaxy S25 Ultra."
+      "description": "Chống nhìn trộm màn hình kiểu S25 cho iPhone."
     },
     {
       "id": "com.memories.always.island",
       "name": "Always Island",
       "version": "1.2.0",
       "author": "Memories",
-      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/always-island.v1.2.0.json",
       "description": "Giữ Dynamic Island luôn hiển thị."
     },
@@ -26,18 +26,18 @@
       "name": "Split Island",
       "version": "1.2.2",
       "author": "Memories",
-      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/split-island.v1.2.2.json",
-      "description": "Tách Dynamic Island."
+      "description": "Tách đôi Dynamic Island (bản ổn định)."
     },
     {
       "id": "com.memories.split.island.pro",
       "name": "Split Island Pro",
-      "version": "1.0.7",
+      "version": "1.0.9",
       "author": "Memories",
-      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
-      "file": "package/split-island-pro.v1.0.7.json",
-      "description": "Ẩn sâu nền Dynamic Island, giữ nguyên nền đen cho tác vụ và tối ưu 60-120Hz."
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "file": "package/split-island-pro.v1.0.9.json",
+      "description": "Ẩn sâu lớp nền trong/ngoài Dynamic Island (_SBGainMapView + SDF/Backdrop), giữ nguyên nền đen bo tròn cho tác vụ."
     }
   ]
 }
