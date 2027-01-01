@@ -15,13 +15,13 @@
     },
     {
       "id": "com.memories.cc.ios18",
-      "name": "CC Studio — iOS 18",
-      "version": "1.0.5",
+      "name": "CC Studio — iOS 18 (Test)",
+      "version": "2.0.1",
       "author": "Memories🇨🇳",
-      "description": "Control Center chuẩn iOS 18: nền blur tối phẳng không Liquid Glass, bỏ sạch viền sáng bóng & hiệu ứng gợn, bo tròn icon sắc nét và siêu mượt.",
+      "description": "Control Center kiểu iOS 18: module phẳng, không Liquid Glass, không viền bóng/đổ bóng, nút tròn giữ icon và màu gốc, giảm nhún, tắt nảy cuộn, thanh trạng thái không dải nền.",
       "section": "Control Center",
       "icon": "IMG_7362.jpeg",
-      "file": "package/cc-ios18.v1.0.5.json"
+      "file": "package/cc-ios18.v2.0.1.json"
     }
   ]
 }
