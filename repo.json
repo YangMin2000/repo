@@ -11,8 +11,7 @@
       "description": "Tinh chỉnh Control Center & Now Playing cho tất cả iPhone qua app jinsb: bật hiệu ứng Liquid Glass trong suốt và khử nền đen ở sóng âm nhảy theo nhạc.",
       "section": "Control Center",
       "icon": "IMG_7337.jpeg",
-      "file": "package/cc-studio-pro.json",
-      "sha256": "be7c514bff35aafc116058f7f45c054637b69e3f4b6162efc8af8c37537217ec"
+      "file": "package/cc-studio-pro.json"
     }
   ]
 }
