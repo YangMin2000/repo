@@ -5,36 +5,6 @@
   "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
     {
-      "id": "com.memories.cc.ios18",
-      "name": "CC Studio — iOS 18",
-      "version": "8.4.0",
-      "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Control Center",
-      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7362.jpeg",
-      "description": "CC phẳng kiểu iOS 18: tắt Liquid Glass, bóng, nảy, co giãn, animation; ô vuông bo tròn; nhẹ máy.",
-      "file": "package/cc-ios18.v8.4.0.json",
-      "compatibility": {
-        "devices": "All iPhone",
-        "ios": "15.0 - 99.0"
-      }
-    },
-    {
-      "id": "com.memories.cc.liquidglass",
-      "name": "CC Studio — Liquid Glass",
-      "version": "1.0.2",
-      "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Control Center",
-      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "description": "Giao diện Control Center trong suốt hiệu ứng Liquid Glass.",
-      "file": "package/cc-studio-pro.v1.0.2.json",
-      "compatibility": {
-        "devices": "All iPhone",
-        "ios": "15.0 - 99.0"
-      }
-    },
-    {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
       "version": "2.9.0",
