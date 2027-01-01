@@ -16,12 +16,12 @@
     {
       "id": "com.memories.cc.ios18",
       "name": "CC Studio — iOS 18",
-      "version": "1.0.3",
+      "version": "1.0.5",
       "author": "Memories🇨🇳",
-      "description": "Control Center gốc iOS 18 sắc nét: tắt toàn bộ Liquid Glass, bỏ ô vuông sau icon, tắt hiệu ứng nhún khi vuốt và giữ thanh 3 icon mép phải không nền.",
+      "description": "Control Center chuẩn iOS 18: nền blur tối phẳng không Liquid Glass, bỏ sạch viền sáng bóng & hiệu ứng gợn, bo tròn icon sắc nét và siêu mượt.",
       "section": "Control Center",
       "icon": "IMG_7362.jpeg",
-      "file": "package/cc-ios18.v1.0.3.json"
+      "file": "package/cc-ios18.v1.0.5.json"
     }
   ]
 }
