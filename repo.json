@@ -6,12 +6,12 @@
     {
       "id": "com.memories.cc.ios18",
       "name": "CC Studio — iOS 18",
-      "version": "3.5.1",
+      "version": "4.0.0",
       "author": "Memories🇨🇳",
-      "description": "Control Center chuẩn iOS 18: bỏ hoàn toàn Liquid Glass, không viền sáng/bóng đổ, blur tối nền màn hình chính, tắt toàn bộ animation & độ nảy khi chạm icon hoặc mở Wi-Fi.",
+      "description": "Bản cập nhật lớn chuẩn iOS 18: icon vuông bo góc (squircle) continuous, tắt chuyên sâu mọi animation/độ nảy, xóa sạch kính/viền sáng/bóng đổ, blur tối nền màn hình chính, giữ vạch sáng thanh trượt và tối ưu mượt.",
       "section": "Control Center",
       "icon": "IMG_7362.jpeg",
-      "file": "package/cc-ios18.v3.5.1.json"
+      "file": "package/cc-ios18.v4.0.0.json"
     },
     {
       "id": "com.memories.cc.liquidglass",
