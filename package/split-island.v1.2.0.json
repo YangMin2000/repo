@@ -1,0 +1,29 @@
+{
+  "id": "com.memories.split.island",
+  "name": "Split Island",
+  "version": "1.2.0",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Xóa lớp nền đen phần mềm nối giữa Face ID và camera trước để tách Dynamic Island thành 2 mảnh phần cứng thật, vẫn giữ nguyên tác vụ.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "clearBg",
+      "title": "Xóa nền đen Dynamic Island gốc",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideShadow",
+      "title": "Ẩn viền & bóng mờ",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "// Split Island · 1.2.0 (Pure Transparent Cutout)\nvar on = true;\n\nfunction safe(f) { try { return f(); } catch (e) { log(\"[SplitIsland] \" + String(e)); return null; } }\nfunction P(k) { return on && !!pref(k); }\nfunction list(a) { return a || []; }\nfunction name(o) { return o ? String(o.class()) : \"\"; }\n\nfunction clearLayerBg(L, depth) {\n  if (!L || depth > 7) return;\n  var cn = name(L);\n  if (/Image|Label|Symbol|Glyph|Activity|Content|Text|Portal/i.test(cn)) return;\n  var d = L.delegate();\n  var dn = d ? name(d) : \"\";\n  if (/Image|Label|Symbol|Glyph|Text/i.test(dn)) return;\n\n  if (L.backgroundColor && L.backgroundColor()) {\n    L.setBackgroundColor_(null);\n  }\n  if (/Backdrop|Background|Curtain|Material|CASDF|_UIMultiLayer/i.test(cn + \" \" + dn)) {\n    L.setOpacity_(0);\n  }\n  if (P(\"hideShadow\")) {\n    if (L.borderWidth && L.borderWidth() > 0) L.setBorderWidth_(0);\n    if (L.shadowOpacity && L.shadowOpacity() > 0) L.setShadowOpacity_(0);\n    if (/Keyline|Border|Shadow/i.test(cn + \" \" + dn)) L.setOpacity_(0);\n  }\n  list(L.sublayers()).forEach(function (sub) {\n    safe(function () { clearLayerBg(sub, depth + 1); });\n  });\n}\n\nfunction hideBgIvars(obj) {\n  if (!obj) return;\n  [\"containerBackgroundParent\", \"containerSubBackgroundParent\"].forEach(function (k) {\n    safe(function () {\n      var v = obj.valueForKey_(k);\n      if (v && v.setAlpha_) v.setAlpha_(0);\n    });\n  });\n}\n\nfunction cleanContainer(v) {\n  if (!v) return;\n  safe(function () {\n    v.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    hideBgIvars(v);\n    clearLayerBg(v.layer(), 0);\n  });\n}\n\nfunction restoreContainer(v) {\n  if (!v) return;\n  safe(function () {\n    [\"containerBackgroundParent\", \"containerSubBackgroundParent\"].forEach(function (k) {\n      var iv = v.valueForKey_(k);\n      if (iv && iv.setAlpha_) iv.setAlpha_(1);\n    });\n  });\n}\n\nfunction tick() {\n  var arr = views(\"SBSystemApertureContainerView\") || [];\n  if (!P(\"clearBg\")) {\n    arr.forEach(restoreContainer);\n    return;\n  }\n  arr.forEach(cleanContainer);\n}\n\nsafe(function () {\n  hook(\"SBSystemApertureContainerView\", \"layoutSubviews\", function (self, orig) {\n    orig();\n    if (P(\"clearBg\")) cleanContainer(self);\n  });\n});\n\nsafe(function () {\n  hook(\"SBSystemApertureContainerView\", \"didMoveToWindow\", function (self, orig) {\n    orig();\n    if (P(\"clearBg\")) cleanContainer(self);\n  });\n});\n\nsafe(function () {\n  hook(\"SBSystemApertureViewController\", \"viewWillAppear:\", function (self, orig, anim) {\n    orig(anim);\n    if (P(\"clearBg\")) {\n      hideBgIvars(self);\n      safe(function () { cleanContainer(self.view()); });\n    }\n  });\n});\n\nonPrefs(function () { after(0.05, tick); });\nonSwitch(function (v) { on = !!v; after(0.05, tick); });\nafter(0.2, tick);\nevery(1.0, tick);\nlog(\"[SplitIsland] 1.2.0 ready\", device.model, device.system);\n"
+}
