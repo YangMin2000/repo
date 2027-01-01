@@ -1,0 +1,35 @@
+{
+  "id": "com.memories.split.island.pro",
+  "name": "Split Island Pro",
+  "version": "1.0.3",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Xóa tận gốc nền đen viên thuốc Dynamic Island (containerBackground + CABackdrop/CASDF) nhưng giữ nguyên dải âm nhạc và Live Activity.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Bật Split Island Pro",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideSdfPill",
+      "title": "Ẩn lớp viên thuốc gốc (CASDF)",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideBackdrop",
+      "title": "Ẩn lớp nền mờ (CABackdropLayer)",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "// Split Island Pro · 1.0.3\nvar on = true;\nfunction safe(f) { try { return f(); } catch (e) { return null; } }\nfunction P(k) { return on && !!pref(k); }\nfunction list(a) { return a || []; }\nfunction cname(o) { return o ? String(o.class()) : \"\"; }\n\nfunction findIslandVC() {\n  var arr = views(\"SBSystemApertureContainerView\") || [];\n  for (var i = 0; i < arr.length; i++) {\n    var v = arr[i];\n    var r = safe(function () { return v.nextResponder(); });\n    var steps = 0;\n    while (r && steps < 6) {\n      if (cname(r).indexOf(\"SBSystemApertureViewController\") !== -1) return r;\n      r = safe(function () { return r.nextResponder(); });\n      steps++;\n    }\n    var win = safe(function () { return v.window(); });\n    var root = win ? safe(function () { return win.rootViewController(); }) : null;\n    if (root && cname(root).indexOf(\"SBSystemApertureViewController\") !== -1) return root;\n  }\n  return null;\n}\n\nfunction stripPillLayers(L, depth) {\n  if (!L || depth > 7) return;\n  var n = cname(L);\n  if (n.indexOf(\"CAPortalLayer\") !== -1 || n.indexOf(\"Image\") !== -1 || n.indexOf(\"Label\") !== -1) return;\n  if (P(\"hideBackdrop\") && n.indexOf(\"CABackdropLayer\") !== -1) {\n    safe(function () { L.setOpacity_(0); });\n  }\n  if (P(\"hideSdfPill\") && (n.indexOf(\"CASDFElementLayer\") !== -1 || n.indexOf(\"CASDFLayer\") !== -1)) {\n    safe(function () { L.setOpacity_(0); });\n  }\n  list(L.sublayers()).forEach(function (sub) {\n    stripPillLayers(sub, depth + 1);\n  });\n}\n\nfunction applyHide() {\n  if (!P(\"enabled\")) return;\n  var vc = findIslandVC();\n  if (vc) {\n    [\"containerBackgroundParent\", \"containerSubBackgroundParent\"].forEach(function (k) {\n      safe(function () {\n        var p = vc.valueForKey_(k);\n        if (p) {\n          p.setAlpha_(0);\n          p.setHidden_(true);\n        }\n      });\n    });\n  }\n  var containers = views(\"SBSystemApertureContainerView\") || [];\n  containers.forEach(function (v) {\n    safe(function () { stripPillLayers(v.layer(), 0); });\n  });\n}\n\nsafe(function () {\n  hook(\"SBSystemApertureContainerView\", \"layoutSubviews\", function (self, orig) {\n    orig();\n    applyHide();\n  });\n});\nsafe(function () {\n  hook(\"SBSystemApertureContainerView\", \"didMoveToWindow\", function (self, orig) {\n    orig();\n    applyHide();\n  });\n});\n\napplyHide();\n"
+}
