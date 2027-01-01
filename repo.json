@@ -4,14 +4,24 @@
   "icon": "IMG_7337.jpeg",
   "packages": [
     {
-      "id": "com.jinsb.ccstudio.ios27",
-      "name": "CC Studio Glass & Color",
-      "version": "1.2.3",
+      "id": "com.memories.cc.liquidglass",
+      "name": "CC Studio — Liquid Glass",
+      "version": "1.0.2",
       "author": "Memories🇨🇳",
-      "description": "Tinh chỉnh Control Center & Now Playing cho tất cả iPhone: bật Liquid Glass, chuyển chế độ iOS 18 (bỏ hẳn Glass), khử nền đen sóng âm và giữ thanh mép phải trong suốt.",
+      "description": "Control Center hiệu ứng Liquid Glass trong suốt kèm đủ tùy chỉnh công tắc, màu sắc và thanh trượt (có khóa chống xung đột với bản iOS 18).",
       "section": "Control Center",
       "icon": "IMG_7337.jpeg",
-      "file": "package/cc-studio-pro.json"
+      "file": "package/cc-studio-pro.v1.0.2.json"
+    },
+    {
+      "id": "com.memories.cc.ios18",
+      "name": "CC Studio — iOS 18",
+      "version": "1.0.2",
+      "author": "Memories🇨🇳",
+      "description": "Control Center kiểu iOS 18: tắt hẳn Liquid Glass, chỉnh màu từng mục và màu nền từng nút chức năng, giữ thanh 3 icon mép phải không nền.",
+      "section": "Control Center",
+      "icon": "IMG_7337.jpeg",
+      "file": "package/cc-ios18.json"
     }
   ]
 }
