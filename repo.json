@@ -45,12 +45,12 @@
     {
       "id": "com.yangmin2000.liquiddynamicisland",
       "name": "Liquid Dynamic Island",
-      "version": "2.3.0",
+      "version": "2.7.0",
       "author": "YangMin2000",
-      "description": "Dynamic Island kính lỏng, bỏ nền đen và ô vuông sau sóng nhạc.",
+      "description": "Xóa sâu mọi lớp đen (Backdrop/Curtain/Portal/Tint/Suppression) kể cả sau sóng âm MRUWaveformView, giữ kính mờ Liquid Glass.",
       "section": "Status Bar",
-      "file": "packages/com.yangmin2000.liquiddynamicisland-2.3.0.json",
-      "sha256": "9a6a61afeb65139b285317dbc8b35e438a82da4ac43912f24eab99f334aba9e0"
+      "file": "packages/com.yangmin2000.liquiddynamicisland-2.7.0.json",
+      "sha256": "4c8d28be9114e84a879dddf73df38b895346cd1671c131ba65f3ae6a85d58cef"
     }
   ]
 }
