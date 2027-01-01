@@ -45,12 +45,12 @@
     {
       "id": "com.yangmin2000.liquiddynamicisland",
       "name": "Liquid Dynamic Island",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "author": "YangMin2000",
       "description": "Dynamic Island kính lỏng, bỏ nền đen và ô vuông sau sóng nhạc.",
       "section": "Status Bar",
-      "file": "packages/com.yangmin2000.liquiddynamicisland-2.2.0.json",
-      "sha256": "d492e539f1b780258497c1ef63789849503a13dc71d851c4725a4f26df558417"
+      "file": "packages/com.yangmin2000.liquiddynamicisland-2.3.0.json",
+      "sha256": "d447b221be59c93974f3a49f92465bb4fac5e786653e69e74905baf429132311"
     }
   ]
 }
