@@ -1,0 +1,44 @@
+{
+  "id": "com.memories.split.island.pro",
+  "name": "Split Island Pro",
+  "version": "1.0.4",
+  "author": "Memories🇨🇳",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Xoá nền viên thuốc Dynamic Island tận màn hình, giữ nền đen cho tác vụ (Face ID/nhạc/Live Activity) và tối ưu mượt 60-120Hz.",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Bật Split Island Pro",
+      "kind": "toggle",
+      "default": true
+    },
+    {
+      "key": "keepTaskBg",
+      "title": "Giữ nền đen khi có tác vụ (Face ID/nhạc)",
+      "kind": "toggle",
+      "default": true
+    },
+    {
+      "key": "hideSdfPill",
+      "title": "Xoá triệt để nền SDF/Backdrop viên thuốc",
+      "kind": "toggle",
+      "default": true
+    },
+    {
+      "key": "refreshHz",
+      "title": "Mức mượt (60 - 120Hz)",
+      "kind": "slider",
+      "min": 60,
+      "max": 120,
+      "step": 10,
+      "default": 120
+    },
+    {
+      "key": "debugLog",
+      "title": "Ghi log chẩn đoán (chỉ ghi 1 lần)",
+      "kind": "toggle",
+      "default": false
+    }
+  ],
+  "script": "(function() {\n  var logged = false;\n  var lastApplyTime = 0;\n  var lastStateKey = '';\n\n  function pref(key, def) {\n    try {\n      if (typeof prefs !== 'undefined' && prefs && prefs[key] !== undefined) return prefs[key];\n    } catch (e) {}\n    return def;\n  }\n\n  function isEnabled() {\n    return !!pref('enabled', true);\n  }\n\n  function shouldKeepTaskBg() {\n    return !!pref('keepTaskBg', true);\n  }\n\n  function shouldHideSdf() {\n    return !!pref('hideSdfPill', true);\n  }\n\n  function getMinIntervalMs() {\n    var hz = Number(pref('refreshHz', 120));\n    if (!hz || hz < 60) hz = 60;\n    if (hz > 120) hz = 120;\n    return Math.floor(1000 / hz);\n  }\n\n  function classNameOf(obj) {\n    try {\n      if (!obj || !obj.class) return '';\n      var cls = obj.class();\n      return cls ? String(cls) : '';\n    } catch (e) {\n      return '';\n    }\n  }\n\n  function withNoAnim(fn) {\n    try {\n      var CATransaction = ObjC.classes.CATransaction;\n      if (CATransaction) {\n        CATransaction.begin();\n        CATransaction.setDisableActions_(true);\n        fn();\n        CATransaction.commit();\n        return;\n      }\n    } catch (e) {}\n    fn();\n  }\n\n  function hideLayerTree(layer, hideSdf, depth) {\n    if (!layer || depth > 10) return;\n    var cname = classNameOf(layer);\n\n    if (cname === 'CAPortalLayer') {\n      return;\n    }\n\n    var isTarget = (\n      cname === 'CABackdropLayer' ||\n      cname === 'CASDFLayer' ||\n      cname === 'CASDFElementLayer'\n    );\n\n    if (isTarget && hideSdf) {\n      try { layer.setOpacity_(0.0); } catch (e) {}\n      try { layer.setHidden_(true); } catch (e) {}\n    } else if (isTarget && !hideSdf) {\n      try { layer.setOpacity_(1.0); } catch (e) {}\n      try { layer.setHidden_(false); } catch (e) {}\n    }\n\n    try {\n      var subs = layer.sublayers();\n      if (subs) {\n        var count = subs.count ? subs.count() : 0;\n        for (var i = 0; i < count; i++) {\n          hideLayerTree(subs.objectAtIndex_(i), hideSdf, depth + 1);\n        }\n      }\n    } catch (e) {}\n  }\n\n  function hasActiveTask(containerView) {\n    try {\n      var f = containerView.bounds();\n      if (!f || !f.size) return false;\n      var w = f.size.width || 0;\n      var h = f.size.height || 0;\n      // Viên thuốc rảnh trên iPhone 15 rộng ~125-126pt, cao ~37pt\n      return (w > 135 || h > 42);\n    } catch (e) {\n      return false;\n    }\n  }\n\n  function applyToContainer(containerView) {\n    if (!containerView) return;\n    var now = Date.now ? Date.now() : 0;\n    var active = hasActiveTask(containerView);\n    var stateKey = (isEnabled() ? '1' : '0') + '|' + (shouldHideSdf() ? '1' : '0') + '|' + (shouldKeepTaskBg() ? '1' : '0') + '|' + (active ? 'A' : 'I');\n\n    if (stateKey === lastStateKey && (now - lastApplyTime) < getMinIntervalMs()) {\n      return;\n    }\n    lastStateKey = stateKey;\n    lastApplyTime = now;\n\n    var hideSdf = isEnabled() && shouldHideSdf();\n    var keepTask = shouldKeepTaskBg() && active;\n\n    withNoAnim(function() {\n      var layer = null;\n      try { layer = containerView.layer(); } catch (e) {}\n\n      if (layer) {\n        hideLayerTree(layer, hideSdf && !keepTask, 0);\n      }\n\n      try {\n        var UIColor = ObjC.classes.UIColor;\n        if (UIColor) {\n          if (isEnabled() && !keepTask) {\n            containerView.setBackgroundColor_(UIColor.clearColor());\n          } else if (keepTask) {\n            containerView.setBackgroundColor_(UIColor.blackColor());\n          }\n        }\n      } catch (e) {}\n    });\n\n    if (!logged && pref('debugLog', false)) {\n      logged = true;\n      try {\n        console.log('[SplitIslandPro 1.0.4] active=' + active + ' hideSdf=' + hideSdf + ' keepTask=' + keepTask);\n      } catch (e) {}\n    }\n  }\n\n  function applyToViewController(vc) {\n    if (!vc) return;\n    var enabled = isEnabled();\n    var keepTask = shouldKeepTaskBg();\n\n    withNoAnim(function() {\n      var keys = ['containerBackgroundParent', 'containerSubBackgroundParent'];\n      for (var i = 0; i < keys.length; i++) {\n        try {\n          var v = vc.valueForKey_(keys[i]);\n          if (v) {\n            if (enabled && !keepTask) {\n              v.setAlpha_(0.0);\n              v.setHidden_(true);\n            } else {\n              v.setAlpha_(1.0);\n              v.setHidden_(false);\n            }\n          }\n        } catch (e) {}\n      }\n    });\n  }\n\n  try {\n    var SBContainer = ObjC.classes.SBSystemApertureContainerView;\n    if (SBContainer && SBContainer['- layoutSubviews']) {\n      hook(SBContainer, '- layoutSubviews', {\n        after: function(self) {\n          applyToContainer(self);\n        }\n      });\n    }\n  } catch (e) {}\n\n  try {\n    var SBVC = ObjC.classes.SBSystemApertureViewController;\n    if (SBVC && SBVC['- viewWillLayoutSubviews']) {\n      hook(SBVC, '- viewWillLayoutSubviews', {\n        after: function(self) {\n          applyToViewController(self);\n        }\n      });\n    }\n  } catch (e) {}\n})();"
+}
