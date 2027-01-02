@@ -14,69 +14,6 @@
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v3.4.6.json",
-      "description": "Làm tối dần theo góc nghiêng 3D (đứng / nằm ngửa / nằm úp) cho toàn màn hình và banner thông báo. Tự khoá xoay màn hình khi bật và chống rung khi lắc mạnh. v3.4.6: fix NaN toạ độ (đọc acc[0,1,2] thay vì acc.x/y/z).",
-      "prefs": [
-        {
-          "key": "fullScreenMode",
-          "label": "Toàn màn hình (0: Tắt | 1: Bật)",
-          "kind": "slider",
-          "min": 0,
-          "max": 1,
-          "step": 1,
-          "default": 0
-        },
-        {
-          "key": "notifMode",
-          "label": "Chỉ đen thông báo (0: Tắt | 1: Bật)",
-          "kind": "slider",
-          "min": 0,
-          "max": 1,
-          "step": 1,
-          "default": 1
-        },
-        {
-          "key": "tiltAngle",
-          "label": "Góc nghiêng bắt đầu tối (10° - 30°)",
-          "kind": "slider",
-          "min": 10,
-          "max": 30,
-          "step": 1,
-          "default": 15
-        },
-        {
-          "key": "unlock120Hz",
-          "label": "Tần số quét (60 / 120 Hz)",
-          "kind": "slider",
-          "min": 60,
-          "max": 120,
-          "step": 60,
-          "default": 120
-        }
-      ],
-      "script": "(function () {\n  var COVER_TAG = 987654;\n  var cfg = {\n    fullScreenMode: 0,\n    notifMode: 1,\n    tiltAngle: 15,\n    unlock120Hz: 120\n  };\n\n  function loadPrefs() {\n    try {\n      if (typeof prefs === 'function') {\n        var f = Number(prefs('fullScreenMode'));\n        var n = Number(prefs('notifMode'));\n        var t = Number(prefs('tiltAngle'));\n        var h = Number(prefs('unlock120Hz'));\n        if (isFinite(f)) cfg.fullScreenMode = f > 0 ? 1 : 0;\n        if (isFinite(n)) cfg.notifMode = n > 0 ? 1 : 0;\n        if (isFinite(t)) cfg.tiltAngle = Math.max(10, Math.min(30, t));\n        if (isFinite(h)) cfg.unlock120Hz = h >= 90 ? 120 : 60;\n      }\n    } catch (e) {}\n  }\n  loadPrefs();\n\n  var lockApplied = null;\n  function syncOrientationLock() {\n    var wantLock = (cfg.fullScreenMode === 1 || cfg.notifMode === 1);\n    if (wantLock === lockApplied) return;\n    try {\n      var mgr = getClass('SBOrientationLockManager').sharedInstance();\n      if (mgr) {\n        if (wantLock) mgr.lock();\n        else mgr.unlock();\n        lockApplied = wantLock;\n      }\n    } catch (e) {}\n  }\n\n  var mm = null;\n  try {\n    mm = getClass('CMMotionManager').alloc().init();\n    mm.setAccelerometerUpdateInterval_(1 / cfg.unlock120Hz);\n    mm.startAccelerometerUpdates();\n  } catch (e) {}\n\n  var fsOverlay = null;\n  var bannerViews = [];\n  var smoothAlpha = 0;\n  var prevX = 0, prevY = -1, prevZ = 0;\n  var hasPrev = false;\n  var filtX = 0, filtY = -1, filtZ = 0;\n  var tickCount = 0;\n\n  function readAcc(acc) {\n    if (!acc) return null;\n    var x = Number(acc[0] !== undefined ? acc[0] : acc.x);\n    var y = Number(acc[1] !== undefined ? acc[1] : acc.y);\n    var z = Number(acc[2] !== undefined ? acc[2] : acc.z);\n    if (!isFinite(x) || !isFinite(y) || !isFinite(z)) return null;\n    return { x: x, y: y, z: z };\n  }\n\n  function detectPosture(x, y, z) {\n    var ay = Math.abs(y);\n    var az = Math.abs(z);\n    if (ay >= az) return 'STANDING';\n    if (z > 0) return 'LYING_OVERHEAD';\n    return 'LYING_FLAT';\n  }\n\n  function calcTarget(x, y, z, startDeg) {\n    var ax = Math.abs(x);\n    var denom = Math.sqrt(y * y + z * z);\n    var deg = Math.atan2(ax, denom) * 180 / Math.PI;\n    if (!isFinite(deg)) return { deg: 0, target: 0 };\n    var span = 25;\n    var t = (deg - startDeg) / span;\n    if (t < 0) t = 0;\n    if (t > 1) t = 1;\n    return { deg: deg, target: t };\n  }\n\n  function ensureCover(view) {\n    if (!view) return null;\n    try {\n      var cover = view.viewWithTag_(COVER_TAG);\n      if (!cover) {\n        var UIView = getClass('UIView');\n        var UIColor = getClass('UIColor');\n        cover = UIView.alloc().initWithFrame_(view.bounds());\n        cover.setTag_(COVER_TAG);\n        cover.setUserInteractionEnabled_(false);\n        cover.setBackgroundColor_(UIColor.blackColor());\n        cover.setAlpha_(0);\n        var layer = cover.layer();\n        if (layer) {\n          layer.setCornerRadius_(22);\n          layer.setMasksToBounds_(true);\n          layer.setZPosition_(999999);\n        }\n        view.addSubview_(cover);\n      }\n      cover.setFrame_(view.bounds());\n      view.bringSubviewToFront_(cover);\n      return cover;\n    } catch (e) {\n      return null;\n    }\n  }\n\n  function ensureFsOverlay() {\n    if (fsOverlay) return fsOverlay;\n    try {\n      var app = getClass('UIApplication').sharedApplication();\n      var win = app.keyWindow();\n      if (!win) return null;\n      var UIView = getClass('UIView');\n      var UIColor = getClass('UIColor');\n      fsOverlay = UIView.alloc().initWithFrame_(win.bounds());\n      fsOverlay.setUserInteractionEnabled_(false);\n      fsOverlay.setBackgroundColor_(UIColor.blackColor());\n      fsOverlay.setAlpha_(0);\n      var layer = fsOverlay.layer();\n      if (layer) layer.setZPosition_(999999);\n      win.addSubview_(fsOverlay);\n      return fsOverlay;\n    } catch (e) {\n      return null;\n    }\n  }\n\n  function trackBanner(view) {\n    if (!view) return;\n    for (var i = 0; i < bannerViews.length; i++) {\n      if (bannerViews[i] === view) return;\n    }\n    bannerViews.push(view);\n    if (bannerViews.length > 12) bannerViews.shift();\n    ensureCover(view);\n  }\n\n  var targets = ['NCNotificationShortLookView', 'NCNotificationListCell', 'PLPlatterView'];\n  for (var i = 0; i < targets.length; i++) {\n    try {\n      hook(targets[i], 'layoutSubviews', function (orig, self) {\n        if (typeof orig === 'function') orig(self);\n        trackBanner(self);\n      });\n      hook(targets[i], 'didMoveToWindow', function (orig, self) {\n        if (typeof orig === 'function') orig(self);\n        trackBanner(self);\n      });\n    } catch (e) {}\n  }\n\n  function step() {\n    tickCount++;\n    if (tickCount % 30 === 0) {\n      loadPrefs();\n      syncOrientationLock();\n    }\n    if (!mm) return;\n    var data = null;\n    try { data = mm.accelerometerData(); } catch (e) { return; }\n    if (!data) return;\n    var raw = null;\n    try { raw = readAcc(data.acceleration()); } catch (e) { return; }\n    if (!raw) return;\n\n    var x = raw.x, y = raw.y, z = raw.z;\n    var mag = Math.sqrt(x * x + y * y + z * z);\n    if (!isFinite(mag)) return;\n\n    var isShake = false;\n    if (hasPrev) {\n      var dx = Math.abs(x - prevX);\n      var dy = Math.abs(y - prevY);\n      var dz = Math.abs(z - prevZ);\n      if (mag < 0.78 || mag > 1.22 || dx > 0.35 || dy > 0.35 || dz > 0.35) {\n        isShake = true;\n      }\n    }\n    prevX = x; prevY = y; prevZ = z; hasPrev = true;\n\n    var posture = detectPosture(x, y, z);\n    var xSmooth = posture === 'STANDING' ? 0.28 : 0.22;\n    var smoothIn = posture === 'STANDING' ? 0.22 : 0.18;\n\n    if (!isShake) {\n      filtX = filtX + (x - filtX) * xSmooth;\n      filtY = filtY + (y - filtY) * xSmooth;\n      filtZ = filtZ + (z - filtZ) * xSmooth;\n    }\n\n    var res = calcTarget(filtX, filtY, filtZ, cfg.tiltAngle);\n    var target = isShake ? smoothAlpha : res.target;\n    if (!isFinite(target)) target = 0;\n    smoothAlpha = smoothAlpha + (target - smoothAlpha) * smoothIn;\n    if (!isFinite(smoothAlpha) || smoothAlpha < 0.01) smoothAlpha = 0;\n    if (smoothAlpha > 1) smoothAlpha = 1;\n\n    if (cfg.fullScreenMode === 1) {\n      var ov = ensureFsOverlay();\n      if (ov) {\n        try { ov.setAlpha_(smoothAlpha); } catch (e) {}\n      }\n    } else if (fsOverlay) {\n      try { fsOverlay.setAlpha_(0); } catch (e) {}\n    }\n\n    var bannerAlpha = cfg.notifMode === 1 ? smoothAlpha : 0;\n    for (var j = bannerViews.length - 1; j >= 0; j--) {\n      var bv = bannerViews[j];\n      try {\n        if (!bv || !bv.window()) {\n          bannerViews.splice(j, 1);\n          continue;\n        }\n        var cover = ensureCover(bv);\n        if (cover) cover.setAlpha_(bannerAlpha);\n      } catch (e) {\n        bannerViews.splice(j, 1);\n      }\n    }\n\n    if (tickCount % 30 === 0) {\n      try {\n        log('[PrivacyTilt] ' + posture + ' x=' + x.toFixed(2) + ' y=' + y.toFixed(2) + ' z=' + z.toFixed(2) + ' deg=' + res.deg.toFixed(1) + ' a=' + smoothAlpha.toFixed(2));\n      } catch (e) {}\n    }\n  }\n\n  syncOrientationLock();\n  every(1 / cfg.unlock120Hz, step);\n})();"
-    },
-    {
-      "id": "com.memories.
-
-Dưới đây là `repo.json` hoàn chỉnh, đã nâng **`Privacy Tilt — S25 Style`** lên **`3.4.6`** (fix lỗi `NaN` bằng cách đọc `acc[0], acc[1], acc[2]` thay vì `acc.x/y/z`) và giữ nguyên **`Always Island`** **`1.2.0`**:
-
-```json
-{
-  "name": "Memories🇨🇳 Repo",
-  "description": "Official jinsb tweaks repo by Memories🇨🇳",
-  "author": "Memories🇨🇳",
-  "maintainer": "Memories🇨🇳",
-  "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
-  "packages": [
-    {
-      "id": "com.memories.privacy.tilt",
-      "name": "Privacy Tilt — S25 Style",
-      "version": "3.4.6",
-      "author": "Memories🇨🇳",
-      "maintainer": "Memories🇨🇳",
-      "section": "Tweaks",
-      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
-      "url": "[https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v3.4.6.json](https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v3.4.6.json)",
       "description": "Lam toi dan theo goc nghieng 3D cho toan man hinh va banner thong bao. Tu khoa xoay man hinh khi bat va chong rung khi lac manh. v3.4.6: fix NaN toa do (doc acc[0,1,2] thay vi acc.x/y/z).",
       "prefs": [
         {
@@ -125,8 +62,8 @@ Dưới đây là `repo.json` hoàn chỉnh, đã nâng **`Privacy Tilt — S25 
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
-      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
-      "url": "[https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json](https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json)",
+      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json",
       "description": "Always show Dynamic Island."
     }
   ]
