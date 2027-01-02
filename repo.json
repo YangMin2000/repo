@@ -91,8 +91,7 @@
     {
       "id": "com.memories.meobanphim",
       "name": "Mèo Bàn Phím (Tất cả app)",
-      "version": "1.1.0",
-      "app": "*",
+      "version": "1.1.1",
       "prefs": [
         {
           "key": "autoLatestPhoto",
@@ -163,9 +162,9 @@
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/meobanphim.all.v1.1.0.json",
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/meobanphim.all.v1.1.1.json",
       "description": "Mèo thò chân và nền bàn phím tuỳ chọn — gộp 1 gói hỗ trợ tất cả ứng dụng.",
-      "changelog": "Thêm tự lấy ảnh mới nhất, tìm ảnh theo đuôi số IMG_xxxx trong Thư viện, chỉnh kích cỡ (%) và di chuyển trái/phải/lên/xuống (px)."
+      "changelog": "Bỏ trường app để tweak hiện đúng trong mục Tinh chỉnh > From sources như Privacy Tilt và Always Island."
     }
   ]
 }
