@@ -10,7 +10,8 @@
       "version": "2.9.0",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json"
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json",
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json"
     },
     {
       "id": "com.memories.always.island",
@@ -18,7 +19,8 @@
       "version": "1.2.0",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json"
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json",
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json"
     },
     {
       "id": "com.memories.split.island",
@@ -26,7 +28,8 @@
       "version": "1.2.2",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json"
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json",
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json"
     },
     {
       "id": "com.memories.clearpill",
@@ -35,7 +38,8 @@
       "author": "Memories🇨🇳",
       "description": "Bỏ nền đen Dynamic Island, giữ nguyên nội dung và nền của các tác vụ.",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json"
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json",
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json"
     }
   ]
 }
