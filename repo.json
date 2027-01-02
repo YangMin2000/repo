@@ -11,7 +11,9 @@
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json",
-      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json"
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json",
+      "download": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json",
+      "packageURL": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json"
     },
     {
       "id": "com.memories.always.island",
@@ -20,7 +22,9 @@
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json",
-      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json"
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json",
+      "download": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json",
+      "packageURL": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json"
     },
     {
       "id": "com.memories.split.island",
@@ -29,17 +33,22 @@
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json",
-      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json"
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json",
+      "download": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json",
+      "packageURL": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json"
     },
     {
       "id": "com.memories.clearpill",
       "name": "ClearPill",
       "version": "1.0.3",
       "author": "Memories🇨🇳",
-      "description": "Bỏ nền đen Dynamic Island, giữ nguyên nội dung và nền của các tác vụ.",
+      "description": "Ẩn liên tục nền đen Dynamic Island (lớp trong & ngoài), giữ nguyên nội dung và nền của các tác vụ.",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json",
-      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json"
+      "package": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json",
+      "download": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json",
+      "packageURL": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json",
+      "script": "(() => {\n  const TAG = '[ClearPill]';\n  const TARGET_VIEWS = [\n    '_SBSystemApertureMagiciansCurtainView',\n    '_SBGainMapView',\n    '_SBSystemApertureGainMapView'\n  ];\n  const TARGET_IVARS = [\n    'containerBackgroundParent',\n    'containerSubBackgroundParent'\n  ];\n\n  function hideView(v) {\n    if (!v) return;\n    try {\n      if (typeof v.setHidden_ === 'function') v.setHidden_(true);\n      if (typeof v.setAlpha_ === 'function') v.setAlpha_(0.0);\n    } catch (e) {}\n  }\n\n  function sweepContinuous() {\n    try {\n      const vcs = choose('SBSystemApertureViewController');\n      if (vcs && vcs.length) {\n        for (const vc of vcs) {\n          for (const ivarName of TARGET_IVARS) {\n            try {\n              const view = vc[ivarName] || (typeof vc.valueForKey_ === 'function' ? vc.valueForKey_(ivarName) : null);\n              if (view) hideView(view);\n            } catch (e) {}\n          }\n        }\n      }\n    } catch (e) {}\n\n    for (const clsName of TARGET_VIEWS) {\n      try {\n        const views = choose(clsName);\n        if (views && views.length) {\n          for (const v of views) hideView(v);\n        }\n      } catch (e) {}\n    }\n  }\n\n  sweepContinuous();\n  every(0.3, sweepContinuous);\n  console.log(TAG, '1.0.3 continuous hide active (0.3s)');\n})();"
     }
   ]
 }
