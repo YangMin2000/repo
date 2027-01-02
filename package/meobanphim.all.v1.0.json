@@ -1,0 +1,45 @@
+{
+  "id": "com.memories.meobanphim",
+  "name": "Mèo Bàn Phím (Tất cả app)",
+  "version": "1.0.0",
+  "app": "*",
+  "prefs": [
+    {
+      "key": "image",
+      "title": "Link ảnh nền (https, để trống = dùng màu)",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "key": "color",
+      "title": "Màu nền (6 ký tự hex)",
+      "kind": "text",
+      "default": "E8B4C8"
+    },
+    {
+      "key": "opacity",
+      "title": "Độ đậm nền (%)",
+      "kind": "slider",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 80
+    },
+    {
+      "key": "hold",
+      "title": "Thời gian giữ chân (ms)",
+      "kind": "slider",
+      "min": 100,
+      "max": 1000,
+      "step": 50,
+      "default": 300
+    }
+  ],
+  "script": "// MeoBanPhim - mèo đen thò chân chạm phím + nền tuỳ chọn cho bàn phím iOS.\n// Chạy bên trong app được Inject (tab Apps của jinsb).\nconst TAG = 0x4d454f;\nlet ui = null, on = true, seq = 0, cache = { url: null, image: null };\n\nconst V = () => cls(\"UIView\");\nconst rgb = (r, g, b, a) => cls(\"UIColor\").colorWithRed_green_blue_alpha_(r / 255, g / 255, b / 255, a === undefined ? 1 : a);\nconst black = () => rgb(12, 10, 12).CGColor();\n\nfunction hexColor(s) {\n  const m = /^#?([0-9a-f]{6})$/i.exec(String(s || \"\").trim());\n  if (!m) return null;\n  const n = parseInt(m[1], 16);\n  return rgb(n >> 16, (n >> 8) & 255, n & 255);\n}\nfunction loadImage(url) {\n  if (cache.url === url) return cache.image;\n  cache = { url, image: null };\n  const u = cls(\"NSURL\").URLWithString_(url);\n  const data = u && cls(\"NSData\").dataWithContentsOfURL_(u);\n  if (data) cache.image = cls(\"UIImage\").imageWithData_(data);\n  if (!cache.image) log(\"không tải được ảnh nền:\", url);\n  return cache.image;\n}\nfunction shape(parent, path, fill, stroke, width) {\n  const l = cls(\"CAShapeLayer\").layer();\n  l.setPath_(path.CGPath());\n  l.setFillColor_(fill);\n  if (stroke) { l.setStrokeColor_(stroke); l.setLineWidth_(width); l.setLineCap_(\"round\"); }\n  parent.addSublayer_(l);\n  return l;\n}\nconst oval = (x, y, w, h) => cls(\"UIBezierPath\").bezierPathWithOvalInRect_([x, y, w, h]);\nfunction ear(x, y, tip) {\n  const p = cls(\"UIBezierPath\").bezierPath();\n  p.moveToPoint_([x, y + 16]); p.addLineToPoint_([x + tip, y]); p.addLineToPoint_([x + 16, y + 10]); p.closePath();\n  return p;\n}\n\nfunction remove(kb) {\n  for (let t = 0; t < 2; t++) { const old = kb.viewWithTag_(TAG + t); if (old) old.removeFromSuperview(); }\n  ui = null;\n}\n\nfunction build(kb) {\n  const b = kb.bounds(), w = b[2], h = b[3];\n  if (w < 100 || h < 100) return;\n  remove(kb);\n\n  // 1) Nền, nằm dưới phím\n  const url = String(pref(\"image\") || \"\").trim(), color = hexColor(pref(\"color\"));\n  const image = url ? loadImage(url) : null;\n  if (image || color) {\n    const bg = image ? cls(\"UIImageView\").alloc().initWithImage_(image) : V().alloc().init();\n    bg.setFrame_([0, 0, w, h]);\n    bg.setTag_(TAG);\n    bg.setUserInteractionEnabled_(false);\n    bg.setContentMode_(2);                       // lấp đầy\n    bg.setClipsToBounds_(true);\n    if (!image) bg.setBackgroundColor_(color);\n    bg.setAlpha_(Number(pref(\"opacity\")) / 100);\n    kb.insertSubview_atIndex_(bg, 0);\n  }\n\n  // 2) Lớp con mèo, nằm trên phím và không nhận chạm\n  const box = V().alloc().initWithFrame_([0, 0, w, h]);\n  box.setTag_(TAG + 1);\n  box.setUserInteractionEnabled_(false);\n  kb.addSubview_(box);\n  const root = box.layer();\n  const cx = w * 0.84, cy = 2;                   // vị trí đầu mèo\n\n  const arm = shape(root, cls(\"UIBezierPath\").bezierPath(), rgb(0, 0, 0, 0).CGColor(), black(), 7);\n  const paw = cls(\"CAShapeLayer\").layer();\n  shape(paw, oval(-6, -2, 12, 10), black());\n  for (const [x, y] of [[-9, -8], [-3, -11], [3, -8]]) shape(paw, oval(x, y, 6, 6), black());\n  paw.setHidden_(true);\n  root.addSublayer_(paw);\n\n  shape(root, ear(cx, cy, 3), black());\n  shape(root, ear(cx + 28, cy, 13), black());\n  shape(root, oval(cx, cy + 6, 44, 32), black());\n  for (const x of [cx + 9, cx + 25]) {\n    shape(root, oval(x, cy + 17, 10, 8), rgb(255, 255, 255).CGColor());\n    shape(root, oval(x + 3, cy + 19, 4, 6), black());\n  }\n  for (const x of [cx + 7, cx + 31]) shape(root, oval(x, cy + 32, 7, 20), black());   // hai chân buông\n\n  ui = { kb, arm, paw, sx: cx + 10, sy: cy + 34 };\n}\n\nfunction reach(x, y) {\n  const { arm, paw, sx, sy } = ui;\n  const p = cls(\"UIBezierPath\").bezierPath();\n  p.moveToPoint_([sx, sy]);\n  p.addQuadCurveToPoint_controlPoint_([x, y], [(sx + x) / 2 - 20, Math.min(sy, y) - 10]);\n  arm.setPath_(p.CGPath());\n  arm.setHidden_(false);\n  paw.setPosition_([x, y]);\n  paw.setHidden_(false);\n  const mine = ++seq;\n  after(Number(pref(\"hold\")) / 1000, () => {\n    if (mine !== seq) return;\n    arm.setHidden_(true);\n    paw.setHidden_(true);\n  });\n}\n\nfunction attach(kb) {\n  if (!on || !kb.window()) return;\n  const b = kb.bounds();\n  const old = kb.viewWithTag_(TAG + 1);\n  if (old && old.frame()[2] === b[2] && old.frame()[3] === b[3]) { kb.bringSubviewToFront_(old); return; }\n  build(kb);\n}\n\nlet last = null;\nhook(\"UIKeyboardLayoutStar\", \"layoutSubviews\", (self, orig) => { orig(); last = self; attach(self); });\nhook(\"UIKeyboardLayoutStar\", \"didMoveToWindow\", (self, orig) => { orig(); last = self; attach(self); });\nhook(\"UIKeyboardLayoutStar\", \"touchesBegan:withEvent:\", (self, orig, touches) => {\n  orig();\n  if (!on) return;\n  last = self; attach(self);\n  const t = touches.anyObject();\n  if (!t || !ui) return;\n  const p = t.locationInView_(self);\n  reach(p[0], p[1]);\n});\n\nonPrefs(() => { if (last && on) build(last); });\nonSwitch(v => { on = v; if (!last) return; if (v) build(last); else remove(last); });\nlog(\"MeoBanPhim đã chạy\");\n",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/meobanphim.all.v1.0.json",
+  "description": "Mèo thò chân và nền bàn phím tuỳ chọn — gộp 1 gói hỗ trợ tất cả ứng dụng."
+}
