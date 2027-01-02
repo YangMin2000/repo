@@ -75,4 +75,5 @@
   "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/meobanphim.all.v1.1.0.json",
   "description": "Mèo thò chân và nền bàn phím tuỳ chọn — gộp 1 gói hỗ trợ tất cả ứng dụng.",
-  "changelog": "
+  "changelog": "Thêm tự lấy ảnh mới nhất, tìm ảnh theo đuôi số IMG_xxxx trong Thư viện, chỉnh kích cỡ (%) và di chuyển trái/phải/lên/xuống (px)."
+}
