@@ -1,43 +1,43 @@
 {
-  "name": "Memories Repo",
-  "maintainer": "Memories",
+  "name": "Memories🇨🇳 Repo",
+  "maintainer": "Memories🇨🇳",
   "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
   "packages": [
     {
       "id": "com.memories.privacy.tilt",
       "name": "Privacy Tilt — S25 Style",
       "version": "2.9.0",
-      "author": "Memories",
+      "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/privacy-tilt.v2.9.0.json",
-      "description": "Chống nhìn trộm màn hình kiểu S25 dựa trên góc nghiêng máy."
+      "description": "Chống nhìn trộm màn hình kiểu S25."
     },
     {
       "id": "com.memories.always.island",
       "name": "Always Island",
       "version": "1.2.0",
-      "author": "Memories",
+      "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/always-island.v1.2.0.json",
-      "description": "Giữ Dynamic Island luôn hiển thị ổn định trên iOS 27."
+      "description": "Luôn hiển thị Dynamic Island."
     },
     {
       "id": "com.memories.split.island",
       "name": "Split Island",
       "version": "1.2.2",
-      "author": "Memories",
+      "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
       "file": "package/split-island.v1.2.2.json",
-      "description": "Bản gốc ổn định tách nền Dynamic Island."
+      "description": "Tách nền Dynamic Island."
     },
     {
-      "id": "com.memories.split.island.pro",
-      "name": "Split Island Pro",
-      "version": "1.0.11",
-      "author": "Memories",
+      "id": "com.memories.clearpill",
+      "name": "ClearPill",
+      "version": "1.0.0",
+      "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/split-island-pro.v1.0.11.json",
-      "description": "Ẩn sâu lớp nền trong/ngoài Dynamic Island (iOS 27), giữ nguyên nền đen cho tác vụ (Face ID, nhạc, sóng âm). Đã xoá hook setFrame: gây lỗi CGRect."
+      "file": "package/clearpill.v1.0.0.json",
+      "description": "Bỏ nền đen Dynamic Island, giữ nguyên nội dung và nền của các tác vụ."
     }
   ]
 }
