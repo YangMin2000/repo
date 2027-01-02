@@ -3,7 +3,7 @@
   "description": "Official jinsb tweaks repo by Memories🇨🇳",
   "author": "Memories🇨🇳",
   "maintainer": "Memories🇨🇳",
-  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
   "packages": [
     {
       "id": "com.memories.privacy.tilt",
@@ -12,8 +12,8 @@
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
-      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v4.0.0.json",
+      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+      "url": "[https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v4.0.0.json](https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v4.0.0.json)",
       "description": "Tối dần theo góc nghiêng cho toàn màn hình, thông báo và Dynamic Island, từ hai cạnh, tắt khi cầm ngang. Có che Dynamic Island.",
       "prefs": [
         {
@@ -83,8 +83,8 @@
       "author": "Memories🇨🇳",
       "maintainer": "Memories🇨🇳",
       "section": "Tweaks",
-      "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json",
+      "icon": "[https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg](https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg)",
+      "url": "[https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json](https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json)",
       "description": "Always show Dynamic Island."
     }
   ]
