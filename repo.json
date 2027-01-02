@@ -33,11 +33,11 @@
     {
       "id": "com.memories.clearpill",
       "name": "ClearPill",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/clearpill.v1.0.0.json",
-      "description": "Bỏ nền đen Dynamic Island, giữ nguyên nội dung và nền của các tác vụ."
+      "file": "package/clearpill.v1.0.1.json",
+      "description": "Bỏ nền đen Dynamic Island (gộp CurtainView, GainMapView và BackgroundParent), giữ nguyên tác vụ."
     }
   ]
 }
