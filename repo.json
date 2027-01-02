@@ -9,8 +9,7 @@
       "version": "2.9.0",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/privacy-tilt.v2.9.0.json",
-      "description": "Chống nhìn trộm màn hình kiểu S25."
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/privacy-tilt.v2.9.0.json"
     },
     {
       "id": "com.memories.always.island",
@@ -18,8 +17,7 @@
       "version": "1.2.0",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/always-island.v1.2.0.json",
-      "description": "Luôn hiển thị Dynamic Island."
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/always-island.v1.2.0.json"
     },
     {
       "id": "com.memories.split.island",
@@ -27,17 +25,15 @@
       "version": "1.2.2",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/split-island.v1.2.2.json",
-      "description": "Tách nền Dynamic Island."
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/split-island.v1.2.2.json"
     },
     {
       "id": "com.memories.clearpill",
       "name": "ClearPill",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "author": "Memories🇨🇳",
       "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
-      "file": "package/clearpill.v1.0.1.json",
-      "description": "Bỏ nền đen Dynamic Island (gộp CurtainView, GainMapView và BackgroundParent), giữ nguyên tác vụ."
+      "url": "https://raw.githubusercontent.com/YangMin2000/repo/main/package/clearpill.v1.0.3.json"
     }
   ]
 }
