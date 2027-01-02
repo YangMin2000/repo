@@ -1,0 +1,46 @@
+{
+  "id": "com.memories.privacy.tilt",
+  "name": "Privacy Tilt — S25 Style",
+  "version": "3.4.2",
+  "author": "Memories🇨🇳",
+  "description": "Làm tối dần toàn màn hình & thông báo khi nghiêng 3D (đứng/nằm), tự khoá xoay màn hình, chống lắc mạnh.",
+  "prefs": [
+    {
+      "key": "fullScreenMode",
+      "title": "Toàn màn hình (0: Tắt | 1: Bật)",
+      "kind": "slider",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "key": "notifMode",
+      "title": "Chỉ đen thông báo (0: Tắt | 1: Bật)",
+      "kind": "slider",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "key": "tiltAngle",
+      "title": "Góc nghiêng bắt đầu tối (10° - 30°)",
+      "kind": "slider",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "key": "unlock120Hz",
+      "title": "Tần số quét (60 / 120 Hz)",
+      "kind": "slider",
+      "min": 60,
+      "max": 120,
+      "step": 60,
+      "default": 120
+    }
+  ],
+  "script": "(function(){'use strict';var TAG='[PrivacyTilt]';var DEADZONE=0.002;var X_SMOOTH=0.28;var SMOOTH_IN=0.22;var SMOOTH_OUT=0.25;var cfg={fullScreenMode:1,notifMode:1,tiltAngle:15,unlock120Hz:120};function loadCfg(){try{var p=typeof getPrefs==='function'?getPrefs():(typeof prefs==='object'&&prefs?prefs:null);if(!p)return;if(p.fullScreenMode!==undefined)cfg.fullScreenMode=Number(p.fullScreenMode)>=0.5?1:0;if(p.notifMode!==undefined)cfg.notifMode=Number(p.notifMode)>=0.5?1:0;if(p.tiltAngle!==undefined)cfg.tiltAngle=Math.max(10,Math.min(30,Number(p.tiltAngle)||15));if(p.unlock120Hz!==undefined)cfg.unlock120Hz=Number(p.unlock120Hz)>=90?120:60;}catch(e){}}loadCfg();var orientationLockedByTweak=false;function syncOrientationLock(){try{var mgrClass=typeof cls==='function'?cls('SBOrientationLockManager'):null;if(!mgrClass||typeof mgrClass.sharedInstance!=='function')return;var mgr=mgrClass.sharedInstance();if(!mgr)return;var needLock=(cfg.fullScreenMode===1||cfg.notifMode===1);if(needLock){var isLocked=false;try{if(typeof mgr.isUserLocked==='function')isLocked=!!mgr.isUserLocked();}catch(e){}if(!isLocked&&typeof mgr.lock==='function'){mgr.lock();orientationLockedByTweak=true;if(typeof log==='function')log(TAG+' orientation locked');}}else if(orientationLockedByTweak){if(typeof mgr.unlock==='function'){mgr.unlock();orientationLockedByTweak=false;if(typeof log==='function')log(TAG+' orientation unlocked');}}}catch(e){}}var overlay=null;function ensureOverlay(){try{if(overlay)return overlay;var UIScreen=cls('UIScreen');var UIView=cls('UIView');var UIColor=cls('UIColor');var app=cls('UIApplication').sharedApplication();var win=null;try{if(app.keyWindow)win=app.keyWindow();}catch(e){}if(!win){try{var wins=app.windows();if(wins&&wins.count()>0)win=wins.objectAtIndex_(0);}catch(e){}}if(!win)return null;var bounds=UIScreen.mainScreen().bounds();var v=UIView.alloc().initWithFrame_(bounds);v.setUserInteractionEnabled_(false);v.setBackgroundColor_(UIColor.colorWithWhite_alpha_(0,0));v.setAlpha_(0);v.setHidden_(true);try{v.layer().setZPosition_(999999);}catch(e){}win.addSubview_(v);overlay=v;return overlay;}catch(e){return null;}}function makeBlackColor(a){var UIColor=cls('UIColor');try{if(typeof UIColor.colorWithWhite_alpha_==='function')return UIColor.colorWithWhite_alpha_(0,a);}catch(e){}try{return UIColor.blackColor().colorWithAlphaComponent_(a);}catch(e){}return null;}var notifViews=[];function trackView(v){try{if(!v)return;for(var i=0;i<notifViews.length;i++){if(notifViews[i]===v)return;}if(notifViews.length>40)notifViews.shift();notifViews.push(v);}catch(e){}}function hookClass(name){try{if(typeof hook!=='function')return;var c=cls(name);if(!c)return;hook(name,'layoutSubviews',function(orig){if(typeof orig==='function')orig.call(this);trackView(this);});hook(name,'didMoveToWindow',function(orig){if(typeof orig==='function')orig.call(this);trackView(this);});}catch(e){}}hookClass('NCNotificationShortLookView');hookClass('NCNotificationListCell');hookClass('PLPlatterView');function applyNotifViews(a){try{var alive=[];var c=makeBlackColor(a);for(var i=0;i<notifViews.length;i++){var v=notifViews[i];if(!v)continue;try{if(!v.window())continue;if(cfg.notifMode===1&&a>DEADZONE){if(c)v.setBackgroundColor_(c);var subs=v.subviews();if(subs&&subs.count){var n=subs.count();var textAlpha=Math.max(0,1-a*1.15);for(var j=0;j<n;j++){var sv=subs.objectAtIndex_(j);if(sv&&sv.setAlpha_)sv.setAlpha_(textAlpha);}}}else{var clearCol=makeBlackColor(0);if(clearCol)v.setBackgroundColor_(clearCol);var subs2=v.subviews();if(subs2&&subs2.count){var n2=subs2.count();for(var k=0;k<n2;k++){var sv2=subs2.objectAtIndex_(k);if(sv2&&sv2.setAlpha_)sv2.setAlpha_(1);}}}alive.push(v);}catch(e){}}notifViews=alive;}catch(e){}}function hideOverlay(){try{if(overlay){overlay.setAlpha_(0);overlay.setHidden_(true);}}catch(e){}}function resetAll(){smoothAlpha=0;lastApplied=0;hideOverlay();applyNotifViews(0);}var motionMgr=null;try{var CMMotionManager=cls('CMMotionManager');if(CMMotionManager){motionMgr=CMMotionManager.alloc().init();if(motionMgr.isAccelerometerAvailable()){motionMgr.setAccelerometerUpdateInterval_(1/60);motionMgr.startAccelerometerUpdates();}}}catch(e){}var sx=0,sy=0,sz=-1;var lastX=0,lastY=0,lastZ=-1;var smoothAlpha=0;var lastApplied=0;function calcTarget(x,y,z){var ax=Math.abs(x);var ay=Math.abs(y);var az=Math.abs(z);var angleRad=Math.atan2(ax,Math.sqrt(ay*ay+az*az));var angleDeg=angleRad*(180/Math.PI);var start=cfg.tiltAngle;var full=start+20;if(angleDeg<=start)return 0;if(angleDeg>=full)return 1;var t=(angleDeg-start)/(full-start);return t*t*(3-2*t);}var tickCount=0;function step(){tickCount++;if(tickCount%60===0){loadCfg();syncOrientationLock();}if(cfg.fullScreenMode===0&&cfg.notifMode===0){if(smoothAlpha>0||lastApplied>0)resetAll();return;}var x=sx,y=sy,z=sz;try{if(motionMgr){var data=motionMgr.accelerometerData();if(data){var acc=data.acceleration();if(acc){x=acc.x;y=acc.y;z=acc.z;}}}}catch(e){}var mag=Math.sqrt(x*x+y*y+z*z);var dx=Math.abs(x-lastX);var dy=Math.abs(y-lastY);var dz=Math.abs(z-lastZ);lastX=x;lastY=y;lastZ=z;var isShake=(mag<0.78||mag>1.22||dx>0.35||dy>0.35||dz>0.35);if(!isShake){sx=sx+(x-sx)*X_SMOOTH;sy=sy+(y-sy)*X_SMOOTH;sz=sz+(z-sz)*X_SMOOTH;}var target=calcTarget(sx,sy,sz);var rate=target>smoothAlpha?SMOOTH_IN:SMOOTH_OUT;smoothAlpha=smoothAlpha+(target-smoothAlpha)*rate;if(smoothAlpha<DEADZONE)smoothAlpha=0;if(smoothAlpha>0.995)smoothAlpha=1;if(cfg.fullScreenMode===1){var ov=ensureOverlay();if(ov){if(smoothAlpha>DEADZONE){ov.setHidden_(false);ov.setBackgroundColor_(makeBlackColor(smoothAlpha));ov.setAlpha_(1);}else{hideOverlay();}}lastApplied=smoothAlpha;}else{hideOverlay();}if(cfg.notifMode===1){applyNotifViews(smoothAlpha);}else{applyNotifViews(0);}}syncOrientationLock();if(typeof every==='function'){every(1/cfg.unlock120Hz,step);}})();"
+}
