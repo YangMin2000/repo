@@ -1,0 +1,54 @@
+{
+  "id": "com.memories.privacy.tilt",
+  "name": "Privacy Tilt — S25 Style",
+  "version": "3.3.4",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "category": "Tweaks",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Nghiêng trái/phải tối màn hình liên tục kiểu S25 với đường cong smoothstep, 2 chế độ độc lập (Toàn màn hình & Chỉ đen thông báo) dùng chung góc nghiêng, 120Hz mượt và giữ 100% cảm ứng.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "fullScreenMode",
+      "kind": "slider",
+      "title": "Toàn màn hình (0: Tắt | 1: Bật)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "key": "notifMode",
+      "kind": "slider",
+      "title": "Chỉ đen thông báo (0: Tắt | 1: Bật)",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "key": "tiltAngle",
+      "kind": "slider",
+      "title": "Góc nghiêng bắt đầu tối (10° - 30°)",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "key": "unlock120Hz",
+      "kind": "slider",
+      "title": "Tần số quét (60 / 120 Hz)",
+      "min": 60,
+      "max": 120,
+      "default": 120,
+      "step": 60
+    }
+  ],
+  "script": "(function(){var LANDSCAPE_CUTOFF=0.85,X_SMOOTH=0.28,DEADZONE=0.0003,SMOOTH_IN=0.22,SMOOTH_OUT=0.25,DEG2RAD=Math.PI/180,RANGE_DEG=9;var startDeg=15,fullScreenMode=1,notifMode=1;var enabled=true,maxFps=60,targetHz=60,minDt=12;var overlay=null,hostWin=null,cmRef=null,smoothAlpha=0,lastApplied=-1,smoothX=0,stableX=0,lastTick=0,lastWinCheck=0,hidden=true;var notifViews=[],hookedClasses={},lastNotifLog='';function L(m){try{log('[PrivacyTilt] '+m);}catch(e){}}function getNum(k,def){try{var v=pref(k);return(typeof v==='number'&&!isNaN(v))?v:def;}catch(e){return def;}}function detectMaxFps(){try{var scr=cls('UIScreen').mainScreen();if(scr&&typeof scr.maximumFramesPerSecond==='function'){var f=Number(scr.maximumFramesPerSecond());if(!isNaN(f)&&f>0)return f;}}catch(e){}return 60;}function reloadPrefs(){var s=Math.round(getNum('tiltAngle',15)),hzPref=getNum('unlock120Hz',120);fullScreenMode=getNum('fullScreenMode',1)>=0.5?1:0;notifMode=getNum('notifMode',1)>=0.5?1:0;if(s<10)s=10;if(s>30)s=30;startDeg=s;targetHz=(hzPref>=90&&maxFps>=120)?120:60;minDt=targetHz===120?4:12;lastApplied=-1;if(!fullScreenMode)hideOverlay();if(!notifMode)restoreNotifViews();if(cmRef){try{cmRef.setAccelerometerUpdateInterval_(1/targetHz);}catch(e){}}L('prefs: full='+fullScreenMode+' notif='+notifMode+' '+s+'°->'+(s+RANGE_DEG)+'° '+targetHz+'Hz');}function arrLen(a){if(!a)return 0;try{return typeof a.count==='function'?a.count():(a.length||0);}catch(e){return 0;}}function arrAt(a,i){try{return typeof a.objectAtIndex_==='function'?a.objectAtIndex_(i):a[i];}catch(e){return null;}}function findHostWindow(){try{var sc=cls('UIApplication').sharedApplication().connectedScenes();if(!sc)return null;var scenes=sc.allObjects(),sn=arrLen(scenes),best=null,bestLv=-1e9;for(var i=0;i<sn;i++){var s=arrAt(scenes,i);if(!s||typeof s.windows!=='function')continue;var ws=s.windows(),wn=arrLen(ws);for(var j=0;j<wn;j++){var w=arrAt(ws,j);if(!w)continue;try{if(typeof w.isHidden==='function'&&w.isHidden())continue;var lv=typeof w.windowLevel==='function'?w.windowLevel():0;if(lv>bestLv){bestLv=lv;best=w;}}catch(e){}}}return best;}catch(e){return null;}}function hideOverlay(){if(overlay&&!hidden){try{overlay.setAlpha_(0);overlay.setHidden_(1);}catch(e){}hidden=true;}}function resetAll(){smoothAlpha=0;lastApplied=0;hideOverlay();restoreNotifViews();}function ensureOverlay(now){if(!overlay){try{var UIView=cls('UIView'),UIColor=cls('UIColor'),UIScreen=cls('UIScreen');var v=UIView.alloc().initWithFrame_(UIScreen.mainScreen().bounds());v.setBackgroundColor_(UIColor.blackColor());v.setUserInteractionEnabled_(0);try{var lyr=v.layer();if(lyr&&typeof lyr.setAllowsHitTesting_==='function')lyr.setAllowsHitTesting_(0);}catch(e){}v.setAlpha_(0);v.setHidden_(1);hidden=true;overlay=v;L('passthrough UIView ready');}catch(e){L('view err: '+e);return null;}}if(!hostWin||now-lastWinCheck>2000){lastWinCheck=now;var w=findHostWindow();if(w&&w!==hostWin){try{hostWin=w;w.addSubview_(overlay);w.bringSubviewToFront_(overlay);}catch(e){L('attach err: '+e);}}}return overlay;}function trackNotifView(v){if(!v)return;for(var i=0;i<notifViews.length;i++){if(notifViews[i]===v)return;}if(notifViews.length>32)notifViews.shift();notifViews.push(v);}function applyDarkToView(v,a){if(!v)return;try{var UIColor=cls('UIColor');if(!UIColor)return;var isDark=a>0.002;var subs=typeof v.subviews==='function'?v.subviews():null;var n=arrLen(subs);if(isDark){v.setBackgroundColor_(UIColor.blackColor());var subA=Math.max(0,1-a);for(var i=0;i<n;i++){var sv=arrAt(subs,i);if(sv&&typeof sv.setAlpha_==='function'){sv.setAlpha_(subA);}}try{var lyr=v.layer();if(lyr&&typeof lyr.setMasksToBounds_==='function')lyr.setMasksToBounds_(1);}catch(e){}}else{v.setBackgroundColor_(UIColor.clearColor());for(var j=0;j<n;j++){var sv2=arrAt(subs,j);if(sv2&&typeof sv2.setAlpha_==='function'){sv2.setAlpha_(1);}}}}catch(e){}}function restoreNotifViews(){for(var i=0;i<notifViews.length;i++){applyDarkToView(notifViews[i],0);}}function applyNotifViews(a){var hits=0,kept=[];for(var i=0;i<notifViews.length;i++){var v=notifViews[i];try{if(v&&typeof v.window==='function'&&!v.window())continue;applyDarkToView(v,a);kept.push(v);hits++;}catch(e){}}notifViews=kept;var msg='notif darken hits='+hits+' a='+a.toFixed(2);if(hits>0&&msg!==lastNotifLog){lastNotifLog=msg;L(msg);}}function hookMethod(name,sel){var key=name+'::'+sel;if(hookedClasses[key])return;try{var C=cls(name);if(!C)return;if(typeof hook==='function'){hook(name,sel,function(orig){if(typeof orig==='function'){try{orig.apply(this,arguments);}catch(e){}}try{trackNotifView(this);if(enabled&&notifMode){applyDarkToView(this,smoothAlpha);}}catch(e){}});hookedClasses[key]=true;L('hooked '+name+' '+sel);}}catch(e){L('hook err '+name+' '+sel+': '+e);}}function calcTarget(ax){if(ax>=LANDSCAPE_CUTOFF)return 0;var deg=Math.asin(ax)/DEG2RAD;var t=(deg-startDeg)/RANGE_DEG;if(t<=0)return 0;if(t>=1)return 1;return t*t*(3-2*t);}function step(){if(!enabled||!cmRef){resetAll();return;}if(!fullScreenMode&&!notifMode){resetAll();return;}var now=Date.now();if(now-lastTick<minDt)return;lastTick=now;var rawX=NaN;try{var d=cmRef.accelerometerData();if(d){var acc=d.acceleration();if(acc)rawX=typeof acc[0]==='number'?acc[0]:acc.x;}}catch(e){}if(typeof rawX!=='number'||isNaN(rawX))return;smoothX=smoothX+(rawX-smoothX)*X_SMOOTH;if(Math.abs(smoothX-stableX)>=DEADZONE){stableX=smoothX;}var target=calcTarget(Math.abs(stableX));var k=target>smoothAlpha?SMOOTH_IN:SMOOTH_OUT;smoothAlpha=smoothAlpha+(target-smoothAlpha)*k;if(target===0&&smoothAlpha<0.004)smoothAlpha=0;if(smoothAlpha>0.996)smoothAlpha=1;if(fullScreenMode){if(Math.abs(smoothAlpha-lastApplied)>=0.002){lastApplied=smoothAlpha;var v=ensureOverlay(now);if(v){try{if(smoothAlpha===0){if(!hidden){v.setAlpha_(0);v.setHidden_(1);hidden=true;}}else{if(hidden){v.setHidden_(0);hidden=false;try{if(hostWin)hostWin.bringSubviewToFront_(v);}catch(e){}}v.setAlpha_(smoothAlpha);}}catch(e){L('alpha err: '+e);}}}}else{hideOverlay();}if(notifMode){applyNotifViews(smoothAlpha);}else{restoreNotifViews();}}try{onPrefs(function(){reloadPrefs();});}catch(e){}try{onSwitch(function(on){enabled=!!on;if(!enabled)resetAll();});}catch(e){}function start(){L('v3.3.4 starting');maxFps=detectMaxFps();reloadPrefs();ensureOverlay(Date.now());var notifClasses=['NCNotificationShortLookView','NCNotificationListCell','PLPlatterView'];for(var i=0;i<notifClasses.length;i++){hookMethod(notifClasses[i],'layoutSubviews');hookMethod(notifClasses[i],'didMoveToWindow');}try{var CMM=cls('CMMotionManager');if(!CMM){L('no CMMotionManager');return;}cmRef=CMM.alloc().init();cmRef.setAccelerometerUpdateInterval_(1/targetHz);cmRef.startAccelerometerUpdates();every(1/targetHz,step);L('running native every() at '+targetHz+'Hz');}catch(e){L('start err: '+e);}}start();})();"
+}
