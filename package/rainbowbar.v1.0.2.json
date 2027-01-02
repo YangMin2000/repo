@@ -1,0 +1,107 @@
+{
+  "id": "com.jin.rainbowbar",
+  "name": "Jin Rainbow Bar",
+  "version": "1.0.2",
+  "author": "Memories🇨🇳",
+  "maintainer": "Memories🇨🇳",
+  "section": "Tweaks",
+  "icon": "https://raw.githubusercontent.com/YangMin2000/repo/main/IMG_7337.jpeg",
+  "description": "Homebar cầu vồng mượt 48 đoạn, không crash SpringBoard, ẩn thanh homebar gốc.",
+  "compatibility": {
+    "devices": "All iPhone",
+    "ios": "15.0 - 99.0"
+  },
+  "prefs": [
+    {
+      "key": "run",
+      "title": "Chạy màu cầu vồng",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "red",
+      "title": "Đỏ",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "orange",
+      "title": "Cam",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "yellow",
+      "title": "Vàng",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "green",
+      "title": "Xanh lá",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "cyan",
+      "title": "Xanh ngọc",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "blue",
+      "title": "Xanh dương",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "purple",
+      "title": "Tím",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "custom",
+      "title": "Màu tự chọn (mã hex, vd FF3399)",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "key": "speed",
+      "title": "Giây mỗi vòng",
+      "kind": "slider",
+      "min": 0.5,
+      "max": 8,
+      "step": 0.5,
+      "default": 2
+    },
+    {
+      "key": "width",
+      "title": "Độ dài",
+      "kind": "slider",
+      "min": 0.2,
+      "max": 0.9,
+      "step": 0.02,
+      "default": 0.36
+    },
+    {
+      "key": "height",
+      "title": "Độ dày",
+      "kind": "slider",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "key": "bottom",
+      "title": "Cách đáy",
+      "kind": "slider",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "script": "// Jin Rainbow Bar 1.0.2 - Muot (48 doan), khong crash SpringBoard (bo CGColor/CAGradientLayer), an homebar goc\n(function () {\n  var SEG = 48;\n  var NAMES = ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple'];\n  var RGB = [\n    [1, 0, 0],\n    [1, 0.55, 0],\n    [1, 0.9, 0],\n    [0, 0.85, 0.2],\n    [0, 0.85, 1],\n    [0, 0.35, 1],\n    [0.65, 0, 1]\n  ];\n\n  var win = null;\n  var bar = null;\n  var parts = [];\n  var enabled = true;\n  var phase = 0;\n  var stop = null;\n  var hideStop = null;\n\n  function safe(f) {\n    try { return f(); } catch (e) { log('[JinBar] loi: ' + e); return null; }\n  }\n  function num(key, def) {\n    var v = Number(pref(key));\n    return isFinite(v) && pref(key) !== null ? v : def;\n  }\n  function on(key) {\n    var v = pref(key);\n    return v === true || v === 1 || v === '1';\n  }\n\n  function palette() {\n    var list = [];\n    for (var i = 0; i < NAMES.length; i++) {\n      if (on(NAMES[i])) list.push(RGB[i]);\n    }\n    var hex = /^#?([0-9a-f]{6})$/i.exec(String(pref('custom') || '').trim());\n    if (hex) {\n      var x = parseInt(hex[1], 16);\n      list.push([(x >> 16 & 255) / 255, (x >> 8 & 255) / 255, (x & 255) / 255]);\n    }\n    return list.length ? list : [[1, 1, 1]];\n  }\n\n  function colorAt(list, t) {\n    var p = t * list.length;\n    var i = Math.floor(p) % list.length;\n    var f = p - Math.floor(p);\n    var a = list[i];\n    var b = list[(i + 1) % list.length];\n    return cls('UIColor').colorWithRed_green_blue_alpha_(\n      a[0] + (b[0] - a[0]) * f,\n      a[1] + (b[1] - a[1]) * f,\n      a[2] + (b[2] - a[2]) * f,\n      1\n    );\n  }\n\n  function paint() {\n    var list = palette();\n    for (var i = 0; i < parts.length; i++) {\n      var t = list.length === 1 ? 0 : (i / SEG + phase) % 1;\n      parts[i].setBackgroundColor_(colorAt(list, t));\n    }\n  }\n\n  function findScene() {\n    var windows = cls('UIApplication').sharedApplication().windows();\n    var first = Array.isArray(windows) ? windows[0] : windows.firstObject();\n    return first ? first.windowScene() : null;\n  }\n\n  function hideNativePills(shouldHide) {\n    safe(function () {\n      var classes = ['MTLumaDodgePillView', 'MTStaticColorPillView'];\n      for (var c = 0; c < classes.length; c++) {\n        var list = views(classes[c]) || [];\n        for (var i = 0; i < list.length; i++) {\n          var p = list[i];\n          if (p) p.setAlpha_(shouldHide ? 0 : 1);\n        }\n      }\n    });\n  }\n\n  function build() {\n    var scene = findScene();\n    if (!scene) return false;\n    win = cls('UIWindow').alloc().initWithWindowScene_(scene);\n    win.setWindowLevel_(100000);\n    win.setUserInteractionEnabled_(false);\n    win.setBackgroundColor_(cls('UIColor').clearColor());\n\n    bar = cls('UIView').alloc().initWithFrame_([0, 0, 10, 5]);\n    bar.setClipsToBounds_(true);\n    bar.setUserInteractionEnabled_(false);\n    win.addSubview_(bar);\n\n    parts = [];\n    for (var i = 0; i < SEG; i++) {\n      var v = cls('UIView').alloc().initWithFrame_([0, 0, 1, 1]);\n      v.setUserInteractionEnabled_(false);\n      bar.addSubview_(v);\n      parts.push(v);\n    }\n    if (typeof whenGone === 'function') whenGone(win, 'setHidden:', 1);\n    return true;\n  }\n\n  function layout() {\n    var sw = device.width || 393;\n    var sh = device.height || 852;\n    var w = sw * num('width', 0.36);\n    var h = num('height', 5);\n    win.setFrame_([(sw - w) / 2, sh - num('bottom', 8) - h, w, h]);\n    bar.setFrame_([0, 0, w, h]);\n    bar.layer().setCornerRadius_(h / 2);\n    if (bar.layer().setCornerCurve_) bar.layer().setCornerCurve_('continuous');\n    var segW = w / SEG;\n    for (var i = 0; i < SEG; i++) {\n      parts[i].setFrame_([i * segW, 0, segW + 0.6, h]);\n    }\n  }\n\n  function refresh() {\n    safe(function () {\n      if (stop) { stop(); stop = null; }\n      if (hideStop) { hideStop(); hideStop = null; }\n      if (!enabled) {\n        if (win) win.setHidden_(true);\n        hideNativePills(false);\n        return;\n      }\n      if (!win && !build()) return;\n      win.setHidden_(false);\n      layout();\n      paint();\n      hideNativePills(true);\n      hideStop = every(1.5, function () { hideNativePills(true); });\n      if (on('run')) {\n        stop = every(0.06, function () {\n          var spd = Math.max(0.2, num('speed', 2));\n          phase = (phase + 0.06 / spd) % 1;\n          paint();\n        });\n      }\n      log('[JinBar] 1.0.2 ok');\n    });\n  }\n\n  onPrefs(refresh);\n  onSwitch(function (state) { enabled = !!state; refresh(); });\n  after(0.5, refresh);\n})();\n"
+}
